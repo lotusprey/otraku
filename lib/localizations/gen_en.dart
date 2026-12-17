@@ -1348,6 +1348,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsImageQuality => 'Image Quality';
 
   @override
+  String get settingsLoopHomeTabs => 'Loop Home Tabs';
+
+  @override
+  String get settingsLoopHomeTabsDescription =>
+      'Wrap around when swiping past the first or last home tab';
+
+  @override
   String settingsListsCustomListsAnime(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

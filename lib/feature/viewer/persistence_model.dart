@@ -199,6 +199,7 @@ class Options {
     required this.mangaCollectionPreview,
     required this.confirmExit,
     required this.analogClock,
+    required this.loopHomeTabs,
     required this.buttonOrientation,
     required this.discoverItemView,
     required this.collectionItemView,
@@ -216,6 +217,7 @@ class Options {
     mangaCollectionPreview: true,
     confirmExit: false,
     analogClock: false,
+    loopHomeTabs: false,
     buttonOrientation: .auto,
     discoverItemView: .detailed,
     collectionItemView: .detailed,
@@ -234,6 +236,7 @@ class Options {
     confirmExit: map['confirmExit'] ?? false,
     buttonOrientation: ButtonOrientation.values.getOrFirst(map['buttonOrientation']),
     analogClock: map['analogClock'] ?? false,
+    loopHomeTabs: map['loopHomeTabs'] ?? false,
     discoverItemView: DiscoverItemView.values.getOrFirst(map['discoverItemView']),
     collectionItemView: .values.getOrFirst(map['collectionItemView']),
     collectionPreviewItemView: .values.getOrFirst(map['collectionPreviewItemView']),
@@ -249,6 +252,7 @@ class Options {
   final bool mangaCollectionPreview;
   final bool confirmExit;
   final bool analogClock;
+  final bool loopHomeTabs;
   final ButtonOrientation buttonOrientation;
   final DiscoverItemView discoverItemView;
   final CollectionItemView collectionItemView;
@@ -265,6 +269,7 @@ class Options {
     bool? mangaCollectionPreview,
     bool? confirmExit,
     bool? analogClock,
+    bool? loopHomeTabs,
     ButtonOrientation? buttonOrientation,
     DiscoverItemView? discoverItemView,
     CollectionItemView? collectionItemView,
@@ -281,6 +286,7 @@ class Options {
     confirmExit: confirmExit ?? this.confirmExit,
     buttonOrientation: buttonOrientation ?? this.buttonOrientation,
     analogClock: analogClock ?? this.analogClock,
+    loopHomeTabs: loopHomeTabs ?? this.loopHomeTabs,
     discoverItemView: discoverItemView ?? this.discoverItemView,
     collectionItemView: collectionItemView ?? this.collectionItemView,
     collectionPreviewItemView: collectionPreviewItemView ?? this.collectionPreviewItemView,
@@ -297,6 +303,7 @@ class Options {
     'mangaCollectionPreview': mangaCollectionPreview,
     'confirmExit': confirmExit,
     'analogClock': analogClock,
+    'loopHomeTabs': loopHomeTabs,
     'buttonOrientation': buttonOrientation.index,
     'discoverItemView': discoverItemView.index,
     'collectionItemView': collectionItemView.index,

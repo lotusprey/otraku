@@ -57,6 +57,7 @@ class _HomeViewState extends ConsumerState<HomeView> with SingleTickerProviderSt
 
   late final _tabCtrl = TabController(length: HomeTab.values.length, vsync: this);
   late int _visualIndex = _tabCtrl.index;
+  var _isWrapping = false;
 
   @override
   void initState() {
@@ -231,30 +232,70 @@ class _HomeViewState extends ConsumerState<HomeView> with SingleTickerProviderSt
       _ => null,
     };
 
-    final child = TabBarView(
-      controller: _tabCtrl,
-      children: [
-        ActivitiesSubView(HomeActivitiesTag.instance, _feedScrollCtrl),
-        CollectionSubview(
-          scrollCtrl: _animeScrollCtrl,
-          tag: animeCollectionTag,
-          formFactor: formFactor,
-          key: Key(true.toString()),
-        ),
-        CollectionSubview(
-          scrollCtrl: _mangaScrollCtrl,
-          tag: mangaCollectionTag,
-          formFactor: formFactor,
-          key: Key(false.toString()),
-        ),
-        DiscoverSubview(_discoverScrollCtrl, formFactor),
-        UserHomeView(
-          userTag,
-          null,
-          homeScrollCtrl: primaryScrollCtrl,
-          removableTopPadding: topBar.preferredSize.height,
-        ),
-      ],
+    final loopHomeTabs = ref.watch(persistenceProvider.select((s) => s.options.loopHomeTabs));
+
+    final child = NotificationListener<ScrollNotification>(
+      onNotification: (notification) {
+        if (!loopHomeTabs || _isWrapping || _tabCtrl.indexIsChanging) return false;
+        if (notification.depth != 0 || notification.metrics.axis != Axis.horizontal) return false;
+
+        final lastIndex = HomeTab.values.length - 1;
+        int? targetIndex;
+
+        // Android (ClampingScrollPhysics)
+        if (notification is OverscrollNotification && notification.dragDetails != null) {
+          if (_tabCtrl.index == 0 && notification.overscroll < 0) {
+            targetIndex = lastIndex;
+          } else if (_tabCtrl.index == lastIndex && notification.overscroll > 0) {
+            targetIndex = 0;
+          }
+        }
+        // iOS / macOS (BouncingScrollPhysics)
+        else if (notification is ScrollUpdateNotification && notification.dragDetails != null) {
+          final metrics = notification.metrics;
+          if (_tabCtrl.index == 0 && metrics.pixels < metrics.minScrollExtent - 20) {
+            targetIndex = lastIndex;
+          } else if (_tabCtrl.index == lastIndex && metrics.pixels > metrics.maxScrollExtent + 20) {
+            targetIndex = 0;
+          }
+        }
+
+        if (targetIndex != null) {
+          _isWrapping = true;
+          _tabCtrl.animateTo(targetIndex);
+          Future.delayed(kTabScrollDuration, () {
+            if (mounted) _isWrapping = false;
+          });
+          return true;
+        }
+
+        return false;
+      },
+      child: TabBarView(
+        controller: _tabCtrl,
+        children: [
+          ActivitiesSubView(HomeActivitiesTag.instance, _feedScrollCtrl),
+          CollectionSubview(
+            scrollCtrl: _animeScrollCtrl,
+            tag: animeCollectionTag,
+            formFactor: formFactor,
+            key: Key(true.toString()),
+          ),
+          CollectionSubview(
+            scrollCtrl: _mangaScrollCtrl,
+            tag: mangaCollectionTag,
+            formFactor: formFactor,
+            key: Key(false.toString()),
+          ),
+          DiscoverSubview(_discoverScrollCtrl, formFactor),
+          UserHomeView(
+            userTag,
+            null,
+            homeScrollCtrl: primaryScrollCtrl,
+            removableTopPadding: topBar.preferredSize.height,
+          ),
+        ],
+      ),
     );
 
     return AdaptiveScaffold(

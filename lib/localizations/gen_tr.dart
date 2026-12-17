@@ -1348,6 +1348,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsImageQuality => 'Görsel Kalitesi';
 
   @override
+  String get settingsLoopHomeTabs => 'Ana Sekmeleri Döngüye Al';
+
+  @override
+  String get settingsLoopHomeTabsDescription =>
+      'İlk veya son sekmenin ötesine kaydırıldığında başa veya sona dön';
+
+  @override
   String settingsListsCustomListsAnime(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

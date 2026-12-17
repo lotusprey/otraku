@@ -395,6 +395,8 @@
     "settingsHighContrastDescription": "Arı arka planlar ve kenarlıklı kartlar",
     "settingsHomeTab": "Ana Sayfa Sekmesi",
     "settingsImageQuality": "Görsel Kalitesi",
+    "settingsLoopHomeTabs": "Ana Sekmeleri Döngüye Al",
+    "settingsLoopHomeTabsDescription": "İlk veya son sekmenin ötesine kaydırıldığında başa veya sona dön",
     "settingsListsCustomListsAnime": "{count, plural, =1{Özel Anime Listesi} other{Özel Anime Listeleri}}",
     "settingsListsCustomListsManga": "{count, plural, =1{Özel Manga Listesi} other{Özel Manga Listeleri}}",
     "settingsListsDefaultSiteSort": "Varsayılan Site Listesi Sıralaması",

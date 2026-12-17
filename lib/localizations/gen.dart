@@ -2463,6 +2463,18 @@ abstract class AppLocalizations {
   /// **'Image Quality'**
   String get settingsImageQuality;
 
+  /// No description provided for @settingsLoopHomeTabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Loop Home Tabs'**
+  String get settingsLoopHomeTabs;
+
+  /// No description provided for @settingsLoopHomeTabsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrap around when swiping past the first or last home tab'**
+  String get settingsLoopHomeTabsDescription;
+
   /// No description provided for @settingsListsCustomListsAnime.
   ///
   /// In en, this message translates to:

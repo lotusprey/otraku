@@ -224,6 +224,12 @@ class SettingsAppSubview extends ConsumerWidget {
           value: options.confirmExit,
           onChanged: (v) => update(options.copyWith(confirmExit: v)),
         ),
+        StatefulSwitchListTile(
+          title: Text(l10n.settingsLoopHomeTabs),
+          subtitle: Text(l10n.settingsLoopHomeTabsDescription),
+          value: options.loopHomeTabs,
+          onChanged: (v) => update(options.copyWith(loopHomeTabs: v)),
+        ),
       ],
     );
   }

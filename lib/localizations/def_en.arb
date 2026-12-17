@@ -685,6 +685,8 @@
     "settingsHighContrastDescription": "Pure backgrounds & outlined cards",
     "settingsHomeTab": "Home Tab",
     "settingsImageQuality": "Image Quality",
+    "settingsLoopHomeTabs": "Loop Home Tabs",
+    "settingsLoopHomeTabsDescription": "Wrap around when swiping past the first or last home tab",
     "settingsListsCustomListsAnime": "{count, plural, =1{Anime Custom List} other{Anime Custom Lists}}",
     "@settingsListsCustomListsAnime": {
         "placeholders": {

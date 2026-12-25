@@ -1,0 +1,16 @@
+{
+	"name": "Flutter",
+	"image": "mcr.microsoft.com/devcontainers/base:noble",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"Dart-Code.dart-code",
+				"Dart-Code.flutter"
+			]
+		}
+	},
+	"remoteEnv": {
+		"PATH": "/opt/flutter/bin:${containerEnv:PATH}"
+	},
+	"postCreateCommand": "bash .devcontainer/post-create.sh"
+}

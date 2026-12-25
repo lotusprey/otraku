@@ -45,7 +45,7 @@ class StudioMedia {
     cover: map['coverImage'][imageQuality.value],
     format: MediaFormat.from(map['format']),
     releaseStatus: ReleaseStatus.from(map['status']),
-    weightedAverageScore: map['averageScore'] ?? 0,
+    weightedAverageScore: map['weightedScore'] ?? 0,
     entryStatus: ListStatus.from(map['mediaListEntry']?['status']),
     startDate: DateTimeExtension.fuzzyDateString(map['startDate']),
   );

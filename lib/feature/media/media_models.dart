@@ -394,7 +394,7 @@ class MediaInfo {
       startDate: StringExtension.fromFuzzyDate(map['startDate']),
       endDate: StringExtension.fromFuzzyDate(map['endDate']),
       season: season,
-      averageScore: map['averageScore'] ?? 0,
+      averageScore: map['weightedScore'] ?? 0,
       meanScore: map['meanScore'] ?? 0,
       popularity: map['popularity'] ?? 0,
       favourites: map['favourites'] ?? 0,

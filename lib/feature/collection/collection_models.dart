@@ -443,7 +443,7 @@ class Entry {
       repeat: map['repeat'] ?? 0,
       score: map['score'].toDouble() ?? 0.0,
       notes: parseMarkdown(map['notes'] ?? ''),
-      avgScore: map['media']['averageScore'],
+      avgScore: map['media']['weightedScore'],
       releaseStart: DateTimeExtension.fromFuzzyDate(map['media']['startDate']),
       watchStart: DateTimeExtension.fromFuzzyDate(map['startedAt']),
       watchEnd: DateTimeExtension.fromFuzzyDate(map['completedAt']),

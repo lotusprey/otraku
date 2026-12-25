@@ -1680,7 +1680,7 @@ abstract class AppLocalizations {
   /// No description provided for @mediaScoreAverageWeighted.
   ///
   /// In en, this message translates to:
-  /// **'Weighted Average Score\''**
+  /// **'Weighted Average Score'**
   String get mediaScoreAverageWeighted;
 
   /// No description provided for @mediaScoring3.

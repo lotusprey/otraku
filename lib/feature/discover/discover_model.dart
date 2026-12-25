@@ -113,7 +113,7 @@ class DiscoverMediaItem {
         releaseStatus: ReleaseStatus.from(map['status']),
         entryStatus: ListStatus.from(map['mediaListEntry']?['status']),
         releaseYear: map['startDate']?['year'],
-        averageScore: map['averageScore'] ?? 0,
+        averageScore: map['weightedScore'] ?? 0,
         popularity: map['popularity'] ?? 0,
         isAdult: map['isAdult'] ?? false,
       );

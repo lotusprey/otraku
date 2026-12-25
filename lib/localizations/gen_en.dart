@@ -926,7 +926,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mediaScoreMean => 'Mean Score';
 
   @override
-  String get mediaScoreAverageWeighted => 'Weighted Average Score\'';
+  String get mediaScoreAverageWeighted => 'Weighted Average Score';
 
   @override
   String get mediaScoring3 => '3 Smileys';

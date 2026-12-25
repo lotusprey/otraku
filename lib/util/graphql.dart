@@ -66,7 +66,7 @@ abstract class GqlQuery {
       duration
       season
       seasonYear
-      averageScore
+      weightedScore
       meanScore
       popularity
       studios {edges {isMain node {id name}}}
@@ -231,7 +231,7 @@ abstract class GqlQuery {
           coverImage {extraLarge large medium}
           format
           status(version: 2)
-          averageScore
+          weightedScore
           popularity
           startDate {year}
           isAdult
@@ -364,7 +364,7 @@ abstract class GqlQuery {
             coverImage {extraLarge large medium}
             format
             status(version: 2)
-            averageScore
+            weightedScore
             mediaListEntry {status}
             startDate {year month day}
           }
@@ -1092,7 +1092,7 @@ abstract class _GqlFragment {
         status
         episodes
         chapters
-        averageScore
+        weightedScore
         genres
         tags {id}
         nextAiringEpisode {episode airingAt}

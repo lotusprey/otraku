@@ -485,6 +485,8 @@
     "notificationsTypeActivityReplies": "Activity replies",
     "notificationsTypeActivityRepliesLikes": "Activity reply likes",
     "notificationsTypeActivityRepliesSubscribed": "Subscribed activity replies",
+    "notificationsTypeFollowRequests": "Follow requests",
+    "notificationsTypeFollowRequestsAccepted": "Accepted follow requests",
     "notificationsTypeFollows": "Follows",
     "notificationsTypeMediaAdditions": "Related media additions",
     "notificationsTypeMediaAiring": "Episode releases",

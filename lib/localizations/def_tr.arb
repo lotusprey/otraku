@@ -299,6 +299,8 @@
     "notificationsTypeActivityReplies": "Etkinlik yanıtları",
     "notificationsTypeActivityRepliesLikes": "Etkinlik yanıtı beğenileri",
     "notificationsTypeActivityRepliesSubscribed": "Abone olunan etkinlik yanıtları",
+    "notificationsTypeFollowRequests": "Takip istekleri",
+    "notificationsTypeFollowRequestsAccepted": "Kabul edilen takip istekleri",
     "notificationsTypeFollows": "Takip edilenler",
     "notificationsTypeMediaAdditions": "İlgili medya eklemeleri",
     "notificationsTypeMediaAiring": "Bölüm yayınları",

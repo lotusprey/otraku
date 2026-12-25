@@ -712,6 +712,18 @@ abstract class GqlQuery {
             user {id name avatar {large}}
             createdAt
           }
+          ... on FollowRequestNotification {
+            id
+            type
+            user {id name avatar {large}}
+            createdAt
+          }
+          ... on FollowRequestAcceptedNotification {
+            id
+            type
+            user {id name avatar {large}}
+            createdAt
+          }
           ... on ActivityMentionNotification {
             id
             type

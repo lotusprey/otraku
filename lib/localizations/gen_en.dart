@@ -1032,6 +1032,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsTypeActivityRepliesSubscribed => 'Subscribed activity replies';
 
   @override
+  String get notificationsTypeFollowRequests => 'Follow requests';
+
+  @override
+  String get notificationsTypeFollowRequestsAccepted => 'Accepted follow requests';
+
+  @override
   String get notificationsTypeFollows => 'Follows';
 
   @override

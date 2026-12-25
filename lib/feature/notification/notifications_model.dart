@@ -5,6 +5,8 @@ import 'package:otraku/localizations/gen.dart';
 
 enum NotificationType {
   following('FOLLOWING'),
+  followRequest('FOLLOW_REQUEST'),
+  followRequestAccepted('FOLLOW_REQUEST_ACCEPTED'),
   activityMention('ACTIVITY_MENTION'),
   activityMessage('ACTIVITY_MESSAGE'),
   activityLike('ACTIVITY_LIKE'),
@@ -31,12 +33,14 @@ enum NotificationType {
 
   String localize(AppLocalizations l10n) => switch (this) {
     following => l10n.notificationsTypeFollows,
+    followRequest => l10n.notificationsTypeFollowRequests,
+    followRequestAccepted => l10n.notificationsTypeFollowRequestsAccepted,
     activityMention => l10n.notificationsTypeActivityMentions,
     activityMessage => l10n.notificationsTypeMessages,
     activityLike => l10n.notificationsTypeActivityLikes,
     activityReply => l10n.notificationsTypeActivityReplies,
     acrivityReplyLike => l10n.notificationsTypeActivityRepliesLikes,
-    activityReplySubscribed => l10n.notificationsTypeThreadRepliesSubscribed,
+    activityReplySubscribed => l10n.notificationsTypeActivityRepliesSubscribed,
     threadLike => l10n.notificationsTypeThreadLikes,
     threadReplySubscribed => l10n.notificationsTypeThreadRepliesSubscribed,
     threadCommentMention => l10n.notificationsTypeThreadMentions,
@@ -70,7 +74,7 @@ sealed class SiteNotification {
 
     return switch (type) {
       null => null,
-      .following => FollowNotification(map, type),
+      .following || .followRequest || .followRequestAccepted => FollowNotification(map, type),
       .activityMention ||
       .activityMessage ||
       .activityLike ||
@@ -107,14 +111,22 @@ class FollowNotification extends SiteNotification {
     required this.userId,
   });
 
-  factory FollowNotification(Map<String, dynamic> map, NotificationType type) =>
-      FollowNotification._(
-        map: map,
-        type: type,
-        imageUrl: map['user']?['avatar']?['large'],
-        texts: [map['user']?['name'] ?? '?', ' followed you'],
-        userId: map['user']?['id'] ?? 0,
-      );
+  factory FollowNotification(Map<String, dynamic> map, NotificationType type) {
+    final List<String> texts = switch (type) {
+      .following => [map['user']?['name'] ?? '?', ' followed you'],
+      .followRequest => [map['user']?['name'] ?? '?', ' requested to follow you'],
+      .followRequestAccepted => [map['user']?['name'] ?? '?', ' accepted your follow request'],
+      _ => const [],
+    };
+
+    return FollowNotification._(
+      map: map,
+      type: type,
+      imageUrl: map['user']?['avatar']?['large'],
+      texts: texts,
+      userId: map['user']?['id'] ?? 0,
+    );
+  }
 
   final int userId;
 }

@@ -48,12 +48,15 @@ enum NotificationsFilter {
       'THREAD_COMMENT_LIKE',
     ],
     NotificationsFilter.airing => const ['AIRING'],
-    NotificationsFilter.follows => const ['FOLLOWING'],
+    NotificationsFilter.follows => const ['FOLLOWING', 'FOLLOW_REQUEST', 'FOLLOW_REQUEST_ACCEPTED'],
     NotificationsFilter.media => const [
       'RELATED_MEDIA_ADDITION',
       'MEDIA_DATA_CHANGE',
       'MEDIA_MERGE',
       'MEDIA_DELETION',
+      'MEDIA_SUBMISSION_UPDATE',
+      'STAFF_SUBMISSION_UPDATE',
+      'CHARACTER_SUBMISSION_UPDATE',
     ],
   };
 }

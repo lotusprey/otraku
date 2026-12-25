@@ -1032,6 +1032,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notificationsTypeActivityRepliesSubscribed => 'Abone olunan etkinlik yanıtları';
 
   @override
+  String get notificationsTypeFollowRequests => 'Takip istekleri';
+
+  @override
+  String get notificationsTypeFollowRequestsAccepted => 'Kabul edilen takip istekleri';
+
+  @override
   String get notificationsTypeFollows => 'Takip edilenler';
 
   @override

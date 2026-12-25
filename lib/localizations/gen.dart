@@ -1,7 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'gen_en.dart';
@@ -1879,6 +1880,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscribed activity replies'**
   String get notificationsTypeActivityRepliesSubscribed;
+
+  /// No description provided for @notificationsTypeFollowRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow requests'**
+  String get notificationsTypeFollowRequests;
+
+  /// No description provided for @notificationsTypeFollowRequestsAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted follow requests'**
+  String get notificationsTypeFollowRequestsAccepted;
 
   /// No description provided for @notificationsTypeFollows.
   ///

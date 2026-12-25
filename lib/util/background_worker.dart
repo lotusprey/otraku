@@ -135,6 +135,18 @@ void _fetch() => Workmanager().executeTask((_, inputData) async {
         'New Follow',
         Routes.user((notification as FollowNotification).userId),
       ),
+      .followRequest => _show(
+        l10n,
+        notification,
+        'New Follow Request',
+        Routes.user((notification as FollowNotification).userId),
+      ),
+      .followRequestAccepted => _show(
+        l10n,
+        notification,
+        'Follow Request Accepted',
+        Routes.user((notification as FollowNotification).userId),
+      ),
       .activityMention => _show(
         l10n,
         notification,

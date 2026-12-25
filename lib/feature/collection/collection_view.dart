@@ -160,6 +160,7 @@ class _Content extends StatelessWidget {
 
     return Consumer(
       builder: (context, ref, _) {
+        final filter = ref.watch(collectionFilterProvider(tag));
         final lists = ref.watch(collectionEntriesProvider(tag));
         final isViewer = ref.watch(viewerIdProvider) == tag.userId;
 
@@ -174,10 +175,11 @@ class _Content extends StatelessWidget {
                 mainAxisSize: .min,
                 children: [
                   Text(l10n.noResults),
-                  TextButton(
-                    onPressed: () => _searchGlobally(context, ref),
-                    child: Text(l10n.searchGlobally),
-                  ),
+                  if (filter.search.isNotEmpty || filter.mediaFilter.isActive)
+                    TextButton(
+                      onPressed: () => _searchGlobally(context, ref),
+                      child: Text(l10n.searchGlobally),
+                    ),
                 ],
               ),
             ),
@@ -201,40 +203,17 @@ class _Content extends StatelessWidget {
             collectionIsExpanded && options.collectionItemView == .simple ||
             !collectionIsExpanded && options.collectionPreviewItemView == .simple;
 
-        if (!showAllLists) {
-          return useSimpleGrid
-              ? CollectionGrid(
-                  items: lists[0].entries,
-                  onProgressUpdated: onProgressUpdated,
-                  highContrast: options.highContrast,
-                )
-              : CollectionList(
-                  items: lists[0].entries,
-                  onProgressUpdated: onProgressUpdated,
-                  scoreFormat: ref.watch(
-                    collectionProvider(tag).select((s) => s.value?.scoreFormat ?? .point10Decimal),
-                  ),
-                  highContrast: options.highContrast,
-                );
-        }
-
         return SliverMainAxisGroup(
           slivers: [
-            for (final l in lists) ...[
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const .only(bottom: Theming.offset),
-                  child: Text(l.name, style: TextTheme.of(context).bodyLarge),
-                ),
-              ),
+            if (!showAllLists)
               useSimpleGrid
                   ? CollectionGrid(
-                      items: l.entries,
+                      items: lists[0].entries,
                       onProgressUpdated: onProgressUpdated,
                       highContrast: options.highContrast,
                     )
                   : CollectionList(
-                      items: l.entries,
+                      items: lists[0].entries,
                       onProgressUpdated: onProgressUpdated,
                       scoreFormat: ref.watch(
                         collectionProvider(
@@ -242,8 +221,39 @@ class _Content extends StatelessWidget {
                         ).select((s) => s.value?.scoreFormat ?? .point10Decimal),
                       ),
                       highContrast: options.highContrast,
-                    ),
-            ],
+                    )
+            else
+              for (final l in lists) ...[
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const .only(bottom: Theming.offset),
+                    child: Text(l.name, style: TextTheme.of(context).bodyLarge),
+                  ),
+                ),
+                useSimpleGrid
+                    ? CollectionGrid(
+                        items: l.entries,
+                        onProgressUpdated: onProgressUpdated,
+                        highContrast: options.highContrast,
+                      )
+                    : CollectionList(
+                        items: l.entries,
+                        onProgressUpdated: onProgressUpdated,
+                        scoreFormat: ref.watch(
+                          collectionProvider(
+                            tag,
+                          ).select((s) => s.value?.scoreFormat ?? .point10Decimal),
+                        ),
+                        highContrast: options.highContrast,
+                      ),
+              ],
+            if (filter.search.isNotEmpty || filter.mediaFilter.isActive)
+              SliverToBoxAdapter(
+                child: TextButton(
+                  onPressed: () => _searchGlobally(context, ref),
+                  child: Text(l10n.searchGlobally),
+                ),
+              ),
           ],
         );
       },

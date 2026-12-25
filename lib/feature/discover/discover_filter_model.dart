@@ -177,7 +177,9 @@ class DiscoverMediaFilter {
     ..startYearTo = filter.startYearTo
     ..country = filter.country;
 
-  Map<String, dynamic> toGraphQlVariables({required bool ofAnime}) => {
+  /// If [isAdult] isn't explicitly set, [excludeAdult] determines
+  /// whether adult media should be filtered out.
+  Map<String, dynamic> toGraphQlVariables({required bool ofAnime, required bool excludeAdult}) => {
     'sort': sort.value,
     if (ofAnime && animeFormats.isNotEmpty) 'format_in': animeFormats.map((v) => v.value).toList(),
     if (!ofAnime && mangaFormats.isNotEmpty) 'format_in': mangaFormats.map((v) => v.value).toList(),
@@ -195,7 +197,7 @@ class DiscoverMediaFilter {
     if (startYearTo != null) 'startTo': '${startYearTo! + 1}0000',
     if (country != null) 'countryOfOrigin': country!.code,
     if (inLists != null) 'onList': inLists,
-    if (isAdult != null) 'isAdult': isAdult,
+    if (isAdult != null) 'isAdult': isAdult else if (excludeAdult) 'isAdult': false,
     if (isLicensed != null) 'isLicensed': isLicensed,
   };
 

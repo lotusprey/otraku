@@ -1434,6 +1434,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsMediaAdult => '18+ Content';
 
   @override
+  String get settingsMediaAdultActivities => '18+ Activities';
+
+  @override
+  String get settingsMediaAdultInQuickSearch => '18+ Content in Quick Search';
+
+  @override
+  String get settingsMediaAdultInSearch => '18+ Content in Search';
+
+  @override
   String get settingsMediaAiringAnimeNotifications => 'Airing Anime Notifications';
 
   @override

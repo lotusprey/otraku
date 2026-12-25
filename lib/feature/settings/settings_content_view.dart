@@ -71,7 +71,7 @@ class SettingsContentSubview extends StatelessWidget {
                               0 => l10n.settingsMediaActivityMergeTimeNever,
                               < 60 => l10n.settingsMediaActivityMergeTimeMinutes(mins),
                               < 1440 => l10n.settingsMediaActivityMergeTimeHours(mins ~/ 60),
-                              < 10080 => l10n.settingsMediaActivityMergeTimeHours(mins ~/ 1440),
+                              < 10080 => l10n.settingsMediaActivityMergeTimeDays(mins ~/ 1440),
                               < 29160 => l10n.settingsMediaActivityMergeTimeWeeks(mins ~/ 10080),
                               _ => l10n.settingsMediaActivityMergeTimeAlways,
                             },
@@ -85,15 +85,11 @@ class SettingsContentSubview extends StatelessWidget {
               ),
             ),
             StatefulSwitchListTile(
-              title: Text(l10n.settingsMediaAdult),
-              value: settings.displayAdultContent,
-              onChanged: (val) => settings.displayAdultContent = val,
-            ),
-            StatefulSwitchListTile(
               title: Text(l10n.settingsMediaAiringAnimeNotifications),
               value: settings.airingNotifications,
               onChanged: (val) => settings.airingNotifications = val,
             ),
+            _AdultContentTiles(settings),
           ],
         ),
         ExpansionTile(
@@ -207,6 +203,50 @@ class SettingsContentSubview extends StatelessWidget {
               onChanged: (val) => settings.restrictMessagesToFollowing = val,
             ),
           ],
+        ),
+      ],
+    );
+  }
+}
+
+class _AdultContentTiles extends StatefulWidget {
+  const _AdultContentTiles(this.settings);
+
+  final Settings settings;
+
+  @override
+  State<_AdultContentTiles> createState() => _AdultContentTilesState();
+}
+
+class _AdultContentTilesState extends State<_AdultContentTiles> {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final settings = widget.settings;
+    final enabled = settings.displayAdultContent;
+
+    return Column(
+      mainAxisSize: .min,
+      children: [
+        StatefulSwitchListTile(
+          title: Text(l10n.settingsMediaAdult),
+          value: settings.displayAdultContent,
+          onChanged: (val) => setState(() => settings.displayAdultContent = val),
+        ),
+        StatefulSwitchListTile(
+          title: Text(l10n.settingsMediaAdultInSearch),
+          value: settings.includeAdultContentInSearch,
+          onChanged: enabled ? (val) => settings.includeAdultContentInSearch = val : null,
+        ),
+        StatefulSwitchListTile(
+          title: Text(l10n.settingsMediaAdultInQuickSearch),
+          value: settings.includeAdultContentInQuickSearch,
+          onChanged: enabled ? (val) => settings.includeAdultContentInQuickSearch = val : null,
+        ),
+        StatefulSwitchListTile(
+          title: Text(l10n.settingsMediaAdultActivities),
+          value: settings.displayAdultActivities,
+          onChanged: enabled ? (val) => settings.displayAdultActivities = val : null,
         ),
       ],
     );

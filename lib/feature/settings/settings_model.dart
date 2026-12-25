@@ -16,6 +16,9 @@ class Settings {
     required this.splitCompletedAnime,
     required this.splitCompletedManga,
     required this.displayAdultContent,
+    required this.includeAdultContentInSearch,
+    required this.includeAdultContentInQuickSearch,
+    required this.displayAdultActivities,
     required this.airingNotifications,
     required this.advancedScoringEnabled,
     required this.restrictMessagesToFollowing,
@@ -38,6 +41,9 @@ class Settings {
     splitCompletedManga:
         map['mediaListOptions']?['mangaList']?['splitCompletedSectionByFormat'] ?? false,
     displayAdultContent: map['options']?['displayAdultContent'] ?? false,
+    includeAdultContentInSearch: map['options']?['includeAdultContentInSearch'] ?? false,
+    includeAdultContentInQuickSearch: map['options']?['includeAdultContentInQuickSearch'] ?? false,
+    displayAdultActivities: map['options']?['displayAdultActivities'] ?? false,
     airingNotifications: map['options']?['airingNotifications'] ?? true,
     advancedScoringEnabled:
         map['mediaListOptions']?['animeList']?['advancedScoringEnabled'] ?? false,
@@ -71,6 +77,9 @@ class Settings {
     splitCompletedAnime: false,
     splitCompletedManga: false,
     displayAdultContent: false,
+    includeAdultContentInSearch: false,
+    includeAdultContentInQuickSearch: false,
+    displayAdultActivities: false,
     airingNotifications: true,
     advancedScoringEnabled: false,
     restrictMessagesToFollowing: false,
@@ -89,6 +98,9 @@ class Settings {
   bool splitCompletedAnime;
   bool splitCompletedManga;
   bool displayAdultContent;
+  bool includeAdultContentInSearch;
+  bool includeAdultContentInQuickSearch;
+  bool displayAdultActivities;
   bool airingNotifications;
   bool advancedScoringEnabled;
   bool restrictMessagesToFollowing;
@@ -98,6 +110,9 @@ class Settings {
   final List<String> mangaCustomLists;
   final Map<ListStatus, bool> disabledListActivity;
   final Map<NotificationType, bool> notificationOptions;
+
+  /// AniList leaves it to clients to apply this preference to media searches.
+  bool get excludesAdultMediaFromSearch => !displayAdultContent || !includeAdultContentInSearch;
 
   Settings copy({int unreadNotifications = 0}) => Settings._(
     unreadNotifications: unreadNotifications,
@@ -109,6 +124,9 @@ class Settings {
     splitCompletedAnime: splitCompletedAnime,
     splitCompletedManga: splitCompletedManga,
     displayAdultContent: displayAdultContent,
+    includeAdultContentInSearch: includeAdultContentInSearch,
+    includeAdultContentInQuickSearch: includeAdultContentInQuickSearch,
+    displayAdultActivities: displayAdultActivities,
     airingNotifications: airingNotifications,
     advancedScoringEnabled: advancedScoringEnabled,
     restrictMessagesToFollowing: restrictMessagesToFollowing,
@@ -124,6 +142,9 @@ class Settings {
     'staffNameLanguage': personNaming.value,
     'activityMergeTime': activityMergeTime,
     'displayAdultContent': displayAdultContent,
+    'includeAdultContentInSearch': includeAdultContentInSearch,
+    'includeAdultContentInQuickSearch': includeAdultContentInQuickSearch,
+    'displayAdultActivities': displayAdultActivities,
     'scoreFormat': scoreFormat.value,
     'rowOrder': defaultSort.toRowOrder(),
     'advancedScoring': advancedScoreSections,

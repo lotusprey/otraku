@@ -2565,6 +2565,24 @@ abstract class AppLocalizations {
   /// **'18+ Content'**
   String get settingsMediaAdult;
 
+  /// No description provided for @settingsMediaAdultActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'18+ Activities'**
+  String get settingsMediaAdultActivities;
+
+  /// No description provided for @settingsMediaAdultInQuickSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'18+ Content in Quick Search'**
+  String get settingsMediaAdultInQuickSearch;
+
+  /// No description provided for @settingsMediaAdultInSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'18+ Content in Search'**
+  String get settingsMediaAdultInSearch;
+
   /// No description provided for @settingsMediaAiringAnimeNotifications.
   ///
   /// In en, this message translates to:

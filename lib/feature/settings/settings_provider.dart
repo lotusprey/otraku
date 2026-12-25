@@ -29,10 +29,18 @@ class SettingsNotifier extends AsyncNotifier<Settings> {
     if (viewerId == null) return;
 
     final prev = state.value;
+    final variables = other.toGraphQlVariables();
+
+    // Sending `displayAdultContent: true` seems to make AniList enable all of its sub-options,
+    // so it should only be sent when it has changed.
+    if (other.displayAdultContent == prev?.displayAdultContent) {
+      variables.remove('displayAdultContent');
+    }
+
     state = await AsyncValue.guard(() async {
       final data = await ref
           .read(repositoryProvider)
-          .request(GqlMutation.updateSettings, other.toGraphQlVariables());
+          .request(GqlMutation.updateSettings, variables);
 
       return Settings(data['UpdateUser']);
     });

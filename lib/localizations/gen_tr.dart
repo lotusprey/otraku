@@ -1434,6 +1434,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsMediaAdult => '18+ İçerik';
 
   @override
+  String get settingsMediaAdultActivities => '18+ Etkinlikler';
+
+  @override
+  String get settingsMediaAdultInQuickSearch => 'Hızlı Aramada 18+ İçerik';
+
+  @override
+  String get settingsMediaAdultInSearch => 'Aramada 18+ İçerik';
+
+  @override
   String get settingsMediaAiringAnimeNotifications => 'Yayınlanan Anime Bildirimleri';
 
   @override

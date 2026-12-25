@@ -10,6 +10,7 @@ import 'package:otraku/feature/user/user_item_model.dart';
 import 'package:otraku/feature/discover/discover_filter_provider.dart';
 import 'package:otraku/feature/discover/discover_model.dart';
 import 'package:otraku/feature/review/review_models.dart';
+import 'package:otraku/feature/settings/settings_provider.dart';
 import 'package:otraku/feature/viewer/persistence_provider.dart';
 import 'package:otraku/feature/viewer/repository_provider.dart';
 import 'package:otraku/util/graphql.dart';
@@ -21,10 +22,15 @@ class DiscoverNotifier extends AsyncNotifier<DiscoverItems> {
   DiscoverNotifier(DiscoverTag arg);
 
   late DiscoverFilter filter;
+  late bool _excludeAdult;
 
   @override
   FutureOr<DiscoverItems> build() {
     filter = ref.watch(discoverFilterProvider);
+    _excludeAdult = ref.watch(
+      settingsProvider.select((s) => s.value?.excludesAdultMediaFromSearch ?? true),
+    );
+
     return switch (filter.type) {
       .anime => _fetchAnime(const DiscoverAnimeItems()),
       .manga => _fetchManga(const DiscoverMangaItems()),
@@ -77,9 +83,10 @@ class DiscoverNotifier extends AsyncNotifier<DiscoverItems> {
       'type': 'ANIME',
       if (filter.search.isNotEmpty) ...{
         'search': filter.search,
-        ...filter.mediaFilter.toGraphQlVariables(ofAnime: true)..['sort'] = 'SEARCH_MATCH',
+        ...filter.mediaFilter.toGraphQlVariables(ofAnime: true, excludeAdult: _excludeAdult)
+          ..['sort'] = 'SEARCH_MATCH',
       } else
-        ...filter.mediaFilter.toGraphQlVariables(ofAnime: true),
+        ...filter.mediaFilter.toGraphQlVariables(ofAnime: true, excludeAdult: _excludeAdult),
     });
 
     final imageQuality = ref.read(persistenceProvider).options.imageQuality;
@@ -100,9 +107,10 @@ class DiscoverNotifier extends AsyncNotifier<DiscoverItems> {
       'type': 'MANGA',
       if (filter.search.isNotEmpty) ...{
         'search': filter.search,
-        ...filter.mediaFilter.toGraphQlVariables(ofAnime: false)..['sort'] = 'SEARCH_MATCH',
+        ...filter.mediaFilter.toGraphQlVariables(ofAnime: false, excludeAdult: _excludeAdult)
+          ..['sort'] = 'SEARCH_MATCH',
       } else
-        ...filter.mediaFilter.toGraphQlVariables(ofAnime: false),
+        ...filter.mediaFilter.toGraphQlVariables(ofAnime: false, excludeAdult: _excludeAdult),
     });
 
     final imageQuality = ref.read(persistenceProvider).options.imageQuality;

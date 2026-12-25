@@ -756,6 +756,9 @@
         }
     },
     "settingsMediaAdult": "18+ Content",
+    "settingsMediaAdultActivities": "18+ Activities",
+    "settingsMediaAdultInQuickSearch": "18+ Content in Quick Search",
+    "settingsMediaAdultInSearch": "18+ Content in Search",
     "settingsMediaAiringAnimeNotifications": "Airing Anime Notifications",
     "settingsMediaPersonNaming": "Character & Staff Names",
     "settingsMediaPersonNamingNative": "Native",

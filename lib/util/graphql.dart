@@ -908,12 +908,17 @@ abstract class GqlMutation {
       r'''
     mutation UpdateSettings($titleLanguage: UserTitleLanguage, $staffNameLanguage: UserStaffNameLanguage, 
         $activityMergeTime: Int, $displayAdultContent: Boolean, $airingNotifications: Boolean, 
+        $includeAdultContentInSearch: Boolean, $includeAdultContentInQuickSearch: Boolean,
+        $displayAdultActivities: Boolean,
         $scoreFormat: ScoreFormat, $rowOrder: String, $notificationOptions: [NotificationOptionInput], 
         $splitCompletedAnime: Boolean, $splitCompletedManga: Boolean, $restrictMessagesToFollowing: Boolean,
         $advancedScoringEnabled: Boolean, $advancedScoring: [String], $disabledListActivity: [ListActivityOptionInput],
         $animeCustomLists: [String], $mangaCustomLists: [String]) {
       UpdateUser(titleLanguage: $titleLanguage, staffNameLanguage: $staffNameLanguage,
           activityMergeTime: $activityMergeTime, displayAdultContent: $displayAdultContent, 
+          includeAdultContentInSearch: $includeAdultContentInSearch,
+          includeAdultContentInQuickSearch: $includeAdultContentInQuickSearch,
+          displayAdultActivities: $displayAdultActivities,
           airingNotifications: $airingNotifications, restrictMessagesToFollowing: $restrictMessagesToFollowing,
           scoreFormat: $scoreFormat, rowOrder: $rowOrder, notificationOptions: $notificationOptions,
           disabledListActivity: $disabledListActivity,
@@ -1104,6 +1109,9 @@ abstract class _GqlFragment {
         staffNameLanguage
         activityMergeTime
         displayAdultContent
+        includeAdultContentInSearch
+        includeAdultContentInQuickSearch
+        displayAdultActivities
         airingNotifications
         notificationOptions {type enabled}
         restrictMessagesToFollowing

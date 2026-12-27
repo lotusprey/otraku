@@ -74,7 +74,8 @@ sealed class SiteNotification {
 
     return switch (type) {
       null => null,
-      .following || .followRequest || .followRequestAccepted => FollowNotification(map, type),
+      .following || .followRequestAccepted => FollowNotification(map, type),
+      .followRequest => FollowRequestNotification(map, type),
       .activityMention ||
       .activityMessage ||
       .activityLike ||
@@ -114,7 +115,6 @@ class FollowNotification extends SiteNotification {
   factory FollowNotification(Map<String, dynamic> map, NotificationType type) {
     final List<String> texts = switch (type) {
       .following => [map['user']?['name'] ?? '?', ' followed you'],
-      .followRequest => [map['user']?['name'] ?? '?', ' requested to follow you'],
       .followRequestAccepted => [map['user']?['name'] ?? '?', ' accepted your follow request'],
       _ => const [],
     };
@@ -129,6 +129,33 @@ class FollowNotification extends SiteNotification {
   }
 
   final int userId;
+}
+
+class FollowRequestNotification extends SiteNotification {
+  FollowRequestNotification._({
+    required super.map,
+    required super.type,
+    required super.imageUrl,
+    required super.texts,
+    required this.userId,
+    required this.note,
+    required this.isPending,
+  });
+
+  factory FollowRequestNotification(Map<String, dynamic> map, NotificationType type) =>
+      FollowRequestNotification._(
+        map: map,
+        type: type,
+        imageUrl: map['user']?['avatar']?['large'],
+        texts: [map['user']?['name'] ?? '?', ' requested to follow you'],
+        userId: map['user']?['id'] ?? 0,
+        note: map['note'] ?? '',
+        isPending: map['pending'] ?? false,
+      );
+
+  final int userId;
+  final String note;
+  bool isPending;
 }
 
 class ActivityNotification extends SiteNotification {

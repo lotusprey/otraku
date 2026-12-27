@@ -18,13 +18,15 @@ class UserHeader extends StatelessWidget {
     required this.user,
     required this.imageUrl,
     required this.toggleFollow,
+    required this.cancelFollowRequest,
   });
 
   final int? id;
   final bool isViewer;
   final User? user;
   final String? imageUrl;
-  final Future<Object?> Function() toggleFollow;
+  final Future<Object?> Function([String? note]) toggleFollow;
+  final Future<Object?> Function() cancelFollowRequest;
 
   @override
   Widget build(BuildContext context) {
@@ -74,60 +76,130 @@ class UserHeader extends StatelessWidget {
             onPressed: () => context.push(Routes.settings),
           ),
         ] else if (user != null)
-          _FollowButton(l10n, user!, toggleFollow),
+          _FollowButton(l10n, user!, toggleFollow, cancelFollowRequest),
       ],
     );
   }
 }
 
 class _FollowButton extends StatefulWidget {
-  const _FollowButton(this.l10n, this.user, this.toggleFollow);
+  const _FollowButton(this.l10n, this.user, this.toggleFollow, this.cancelFollowRequest);
 
   final AppLocalizations l10n;
   final User user;
-  final Future<Object?> Function() toggleFollow;
+  final Future<Object?> Function([String? note]) toggleFollow;
+  final Future<Object?> Function() cancelFollowRequest;
 
   @override
   State<_FollowButton> createState() => __FollowButtonState();
 }
 
 class __FollowButtonState extends State<_FollowButton> {
+  var _loading = false;
+
   @override
   Widget build(BuildContext context) {
-    final user = widget.user;
     final l10n = widget.l10n;
+
+    final (icon, text) = switch (widget.user) {
+      User(isFollowed: true, isFollower: true) => (
+        Ionicons.person_remove_outline,
+        l10n.followingEachOther,
+      ),
+      User(isFollowed: true) => (Ionicons.person_remove_outline, l10n.followingThem),
+      User(isFollowRequested: true) => (Ionicons.time_outline, l10n.followRequested),
+      User(requiresFollowRequest: true) => (Ionicons.person_add_outline, l10n.followRequest),
+      User(isFollower: true) => (Ionicons.person_add_outline, l10n.followingYou),
+      _ => (Ionicons.person_add_outline, l10n.followedAdd),
+    };
 
     return Padding(
       padding: const .all(Theming.offset),
       child: ElevatedButton.icon(
-        icon: Icon(
-          user.isFollowed ? Ionicons.person_remove_outline : Ionicons.person_add_outline,
-          size: Theming.iconSmall,
-        ),
-        label: Text(
-          user.isFollowed
-              ? user.isFollower
-                    ? l10n.followingEachOther
-                    : l10n.followingThem
-              : user.isFollower
-              ? l10n.followingYou
-              : l10n.followedAdd,
-        ),
-        onPressed: () {
-          final isFollowed = user.isFollowed;
-          setState(() => user.isFollowed = !isFollowed);
-
-          widget.toggleFollow().then((err) {
-            if (err == null) return;
-
-            setState(() => user.isFollowed = isFollowed);
-
-            if (context.mounted) {
-              SnackBarExtension.show(context, err.toString());
-            }
-          });
-        },
+        icon: Icon(icon, size: Theming.iconSmall),
+        label: Text(text),
+        onPressed: _loading ? null : _onPressed,
       ),
+    );
+  }
+
+  void _onPressed() {
+    final user = widget.user;
+
+    if (user.isFollowed) {
+      _run(widget.toggleFollow);
+    } else if (user.isFollowRequested) {
+      ConfirmationDialog.show(
+        context,
+        title: widget.l10n.followRequestCancelQuestion,
+        primaryAction: widget.l10n.actionYes,
+        secondaryAction: widget.l10n.actionNo,
+        onConfirm: () => _run(widget.cancelFollowRequest),
+      );
+    } else if (user.requiresFollowRequest) {
+      showDialog<String>(context: context, builder: (context) => const _FollowRequestDialog()).then(
+        (note) {
+          if (note != null) _run(() => widget.toggleFollow(note.isNotEmpty ? note : null));
+        },
+      );
+    } else {
+      _run(widget.toggleFollow);
+    }
+  }
+
+  void _run(Future<Object?> Function() action) async {
+    if (!mounted) return;
+    setState(() => _loading = true);
+
+    final err = await action();
+
+    if (!mounted) return;
+    setState(() => _loading = false);
+    if (err != null) SnackBarExtension.show(context, err.toString());
+  }
+}
+
+/// Pops with the note, which may be empty, or with `null`, if cancelled.
+class _FollowRequestDialog extends StatefulWidget {
+  const _FollowRequestDialog();
+
+  @override
+  State<_FollowRequestDialog> createState() => _FollowRequestDialogState();
+}
+
+class _FollowRequestDialogState extends State<_FollowRequestDialog> {
+  final _textCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _textCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return AlertDialog(
+      scrollable: true,
+      title: Text(l10n.followRequest),
+      content: TextField(
+        controller: _textCtrl,
+        minLines: 1,
+        maxLines: 5,
+        maxLength: 400,
+        decoration: InputDecoration(
+          hintText: l10n.followRequestNote,
+          border: const OutlineInputBorder(borderRadius: Theming.borderRadiusSmall),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.actionGoBack)),
+        TextButton(
+          onPressed: () => Navigator.pop(context, _textCtrl.text.trim()),
+          child: Text(l10n.actionConfirm),
+        ),
+      ],
     );
   }
 }

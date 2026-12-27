@@ -63,6 +63,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionApply => 'Apply';
 
   @override
+  String get actionApprove => 'Approve';
+
+  @override
   String get actionCancel => 'Cancel';
 
   @override
@@ -79,6 +82,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionCopyLink => 'Copy Link';
+
+  @override
+  String get actionDecline => 'Decline';
 
   @override
   String get actionDownload => 'Download';
@@ -594,6 +600,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get followingYou => 'Follower';
+
+  @override
+  String get followRequest => 'Request to Follow';
+
+  @override
+  String get followRequestCancelQuestion => 'Withdraw the follow request?';
+
+  @override
+  String get followRequestNote => 'Note (optional)';
+
+  @override
+  String get followRequested => 'Requested';
 
   @override
   String get forum => 'Forum';
@@ -1607,6 +1625,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get threads => 'Threads';
+
+  @override
+  String get userLocked => 'Only approved followers can see this profile';
 
   @override
   String get users => 'Users';

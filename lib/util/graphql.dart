@@ -428,7 +428,10 @@ abstract class GqlQuery {
           bannerImage
           isFollowing
           isFollower
+          isFollowRequested
           isBlocked
+          isLocked
+          privacy
           siteUrl
           donatorTier
           donatorBadge
@@ -715,6 +718,8 @@ abstract class GqlQuery {
           ... on FollowRequestNotification {
             id
             type
+            pending
+            note
             user {id name avatar {large}}
             createdAt
           }
@@ -954,8 +959,29 @@ abstract class GqlMutation {
     }
   ''';
 
-  static const toggleFollow =
-      r'''mutation ToggleFollow($userId: Int) {ToggleFollow(userId: $userId) {isFollowing}}''';
+  static const toggleFollow = r'''
+    mutation ToggleFollow($userId: Int, $note: String) {
+      ToggleFollow(userId: $userId, note: $note) {isFollowing isFollowRequested isLocked}
+    }
+  ''';
+
+  static const cancelFollowRequest = r'''
+    mutation CancelFollowRequest($userId: Int) {
+      CancelFollowRequest(userId: $userId) {isFollowing isFollowRequested isLocked}
+    }
+  ''';
+
+  static const approveFollowRequest = r'''
+    mutation ApproveFollowRequest($userId: Int) {
+      ApproveFollowRequest(userId: $userId) {id}
+    }
+  ''';
+
+  static const declineFollowRequest = r'''
+    mutation DeclineFollowRequest($userId: Int) {
+      DeclineFollowRequest(userId: $userId) {id}
+    }
+  ''';
 
   static const rateReview = r'''
     mutation RateReview($id: Int, $rating: ReviewRating) {

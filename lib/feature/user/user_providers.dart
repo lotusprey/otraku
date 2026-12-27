@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:otraku/extension/future_extension.dart';
 import 'package:otraku/feature/user/user_model.dart';
 import 'package:otraku/feature/viewer/repository_provider.dart';
 import 'package:otraku/util/graphql.dart';
@@ -29,9 +28,48 @@ class UserNotifier extends AsyncNotifier<User> {
     return User(data['User']);
   }
 
-  Future<Object?> toggleFollow(int userId) {
-    return ref.read(repositoryProvider).request(GqlMutation.toggleFollow, {
-      'userId': userId,
-    }).getErrorOrNull();
+  Future<Object?> toggleFollow([String? note]) async {
+    final user = state.value;
+    if (user == null) return null;
+
+    try {
+      final data = await ref.read(repositoryProvider).request(GqlMutation.toggleFollow, {
+        'userId': user.id,
+        'note': ?note,
+      });
+
+      final result = data['ToggleFollow'];
+      user.isFollowed = result['isFollowing'] ?? false;
+      user.isFollowRequested = result['isFollowRequested'] ?? false;
+
+      // The contents of the profile need to be loaded or hidden.
+      if (ref.mounted && result['isLocked'] != user.isLocked) ref.invalidateSelf();
+
+      return null;
+    } catch (e) {
+      return e;
+    }
+  }
+
+  Future<Object?> cancelFollowRequest() async {
+    final user = state.value;
+    if (user == null) return null;
+
+    try {
+      final data = await ref.read(repositoryProvider).request(GqlMutation.cancelFollowRequest, {
+        'userId': user.id,
+      });
+
+      final result = data['CancelFollowRequest'];
+      user.isFollowed = result['isFollowing'] ?? false;
+      user.isFollowRequested = result['isFollowRequested'] ?? false;
+
+      // The request may have been approved in the meantime.
+      if (ref.mounted && result['isLocked'] != user.isLocked) ref.invalidateSelf();
+
+      return null;
+    } catch (e) {
+      return e;
+    }
   }
 }

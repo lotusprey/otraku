@@ -63,6 +63,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get actionApply => 'Uygula';
 
   @override
+  String get actionApprove => 'Onayla';
+
+  @override
   String get actionCancel => 'İptal';
 
   @override
@@ -79,6 +82,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get actionCopyLink => 'Bağlantıyı Kopyala';
+
+  @override
+  String get actionDecline => 'Reddet';
 
   @override
   String get actionDownload => 'İndir';
@@ -594,6 +600,18 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get followingYou => 'Takipçi';
+
+  @override
+  String get followRequest => 'Takip İsteği Gönder';
+
+  @override
+  String get followRequestCancelQuestion => 'Takip isteği geri çekilsin mi?';
+
+  @override
+  String get followRequestNote => 'Not (isteğe bağlı)';
+
+  @override
+  String get followRequested => 'İstek Gönderildi';
 
   @override
   String get forum => 'Forum';
@@ -1613,6 +1631,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get threads => 'Başlıklar';
+
+  @override
+  String get userLocked => 'Bu profili yalnızca onaylanan takipçiler görebilir';
 
   @override
   String get users => 'Kullanıcılar';

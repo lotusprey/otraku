@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:otraku/extension/future_extension.dart';
 import 'package:otraku/feature/notification/notifications_filter_model.dart';
 import 'package:otraku/feature/notification/notifications_filter_provider.dart';
 import 'package:otraku/feature/notification/notifications_model.dart';
@@ -27,6 +28,22 @@ class NotificationsNotifier extends AsyncNotifier<PagedWithTotal<SiteNotificatio
     final oldState = state.value ?? const PagedWithTotal();
     if (!oldState.hasNext) return;
     state = await AsyncValue.guard(() => _fetch(oldState));
+  }
+
+  Future<Object?> answerFollowRequest(int userId, {required bool approve}) async {
+    final err = await ref.read(repositoryProvider).request(
+      approve ? GqlMutation.approveFollowRequest : GqlMutation.declineFollowRequest,
+      {'userId': userId},
+    ).getErrorOrNull();
+
+    if (err != null) return err;
+    if (!ref.mounted) return null;
+
+    for (final item in state.value?.items ?? const <SiteNotification>[]) {
+      if (item is FollowRequestNotification && item.userId == userId) item.isPending = false;
+    }
+
+    return null;
   }
 
   Future<PagedWithTotal<SiteNotification>> _fetch(PagedWithTotal<SiteNotification> oldState) async {

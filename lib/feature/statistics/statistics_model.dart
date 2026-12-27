@@ -15,6 +15,19 @@ class Statistics {
     required this.countries,
   });
 
+  factory Statistics.empty() => Statistics._(
+    count: 0,
+    meanScore: 0,
+    standardDeviation: 0,
+    partsConsumed: 0,
+    amountConsumed: 0,
+    scores: const [],
+    lengths: const [],
+    formats: const [],
+    statuses: const [],
+    countries: const [],
+  );
+
   factory Statistics(Map<String, dynamic> map, bool ofAnime) {
     final scores = <ScoreStatistic>[];
     final lengths = <LengthStatistic>[];

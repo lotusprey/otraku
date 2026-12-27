@@ -57,7 +57,8 @@ class UserHomeView extends StatelessWidget {
                 user: null,
                 isViewer: true,
                 imageUrl: null,
-                toggleFollow: () async => null,
+                toggleFollow: ([_]) async => null,
+                cancelFollowRequest: () async => null,
               ),
               const SliverToBoxAdapter(
                 child: Center(
@@ -117,12 +118,8 @@ class _UserView extends StatelessWidget {
           user: user.value,
           isViewer: isViewer,
           imageUrl: avatarUrl ?? user.value?.imageUrl,
-          toggleFollow: () {
-            final userId = user.value?.id;
-            if (userId == null) return Future.value(false);
-
-            return ref.read(userProvider(tag).notifier).toggleFollow(userId);
-          },
+          toggleFollow: ([note]) => ref.read(userProvider(tag).notifier).toggleFollow(note),
+          cancelFollowRequest: () => ref.read(userProvider(tag).notifier).cancelFollowRequest(),
         );
 
         final mediaQuery = MediaQuery.of(context);
@@ -156,7 +153,10 @@ class _UserView extends StatelessWidget {
               slivers: [
                 header,
                 refreshControl,
-                _ButtonRow(data.id, isViewer, highContrast),
+                if (data.isLocked)
+                  const _LockedMessage()
+                else
+                  _ButtonRow(data.id, isViewer, highContrast),
                 if (data.description.isNotEmpty) ...[
                   const SliverToBoxAdapter(child: SizedBox(height: Theming.offset)),
                   SliverConstrainedView(
@@ -171,6 +171,26 @@ class _UserView extends StatelessWidget {
       },
     );
   }
+}
+
+class _LockedMessage extends StatelessWidget {
+  const _LockedMessage();
+
+  @override
+  Widget build(BuildContext context) => SliverConstrainedView(
+    sliver: SliverToBoxAdapter(
+      child: Padding(
+        padding: Theming.paddingAll,
+        child: Column(
+          spacing: Theming.offset,
+          children: [
+            const Icon(Ionicons.lock_closed_outline),
+            Text(AppLocalizations.of(context)!.userLocked, textAlign: .center),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 class _ButtonRow extends StatelessWidget {

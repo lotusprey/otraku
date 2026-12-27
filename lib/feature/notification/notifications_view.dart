@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:ionicons_plus/ionicons_plus.dart';
 import 'package:otraku/extension/build_context_extension.dart';
 import 'package:otraku/extension/card_extension.dart';
+import 'package:otraku/extension/snack_bar_extension.dart';
 import 'package:otraku/feature/notification/notifications_filter_model.dart';
 import 'package:otraku/feature/viewer/persistence_provider.dart';
 import 'package:otraku/localizations/gen.dart';
@@ -187,6 +188,9 @@ class _NotificationItem extends StatelessWidget {
                     FollowNotification item => context.push(
                       Routes.user(item.userId, item.imageUrl),
                     ),
+                    FollowRequestNotification item => context.push(
+                      Routes.user(item.userId, item.imageUrl),
+                    ),
                     ActivityNotification item => context.push(
                       Routes.user(item.userId, item.imageUrl),
                     ),
@@ -233,6 +237,13 @@ class _NotificationItem extends StatelessWidget {
                     FollowNotification item => context.push(
                       Routes.user(item.userId, item.imageUrl),
                     ),
+                    FollowRequestNotification item =>
+                      item.isPending
+                          ? showDialog(
+                              context: context,
+                              builder: (context) => _FollowRequestDialog(item),
+                            )
+                          : context.push(Routes.user(item.userId, item.imageUrl)),
                     ActivityNotification item => context.push(Routes.activity(item.activityId)),
                     ThreadNotification item => context.push(Routes.thread(item.threadId)),
                     ThreadCommentNotification item => context.push(Routes.comment(item.commentId)),
@@ -298,6 +309,53 @@ class _NotificationItem extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _FollowRequestDialog extends ConsumerStatefulWidget {
+  const _FollowRequestDialog(this.item);
+
+  final FollowRequestNotification item;
+
+  @override
+  ConsumerState<_FollowRequestDialog> createState() => _FollowRequestDialogState();
+}
+
+class _FollowRequestDialogState extends ConsumerState<_FollowRequestDialog> {
+  var _loading = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final item = widget.item;
+
+    return AlertDialog(
+      scrollable: true,
+      title: Text(item.texts.join()),
+      content: item.note.isNotEmpty ? SelectableText(item.note) : null,
+      actions: [
+        TextButton(
+          onPressed: _loading ? null : () => _answer(approve: false),
+          child: Text(l10n.actionDecline),
+        ),
+        TextButton(
+          onPressed: _loading ? null : () => _answer(approve: true),
+          child: Text(l10n.actionApprove),
+        ),
+      ],
+    );
+  }
+
+  void _answer({required bool approve}) async {
+    setState(() => _loading = true);
+
+    final err = await ref
+        .read(notificationsProvider.notifier)
+        .answerFollowRequest(widget.item.userId, approve: approve);
+
+    if (!mounted) return;
+    if (err != null) SnackBarExtension.show(context, err.toString());
+    Navigator.pop(context);
   }
 }
 

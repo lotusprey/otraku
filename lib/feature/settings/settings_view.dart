@@ -79,7 +79,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> with SingleTickerPr
         AsyncError(:final error) => Center(
           child: Padding(
             padding: Theming.paddingAll,
-            child: Text('${l10n.errorFailedLoading}: ${error.toString()}'),
+            child: Text(l10n.errorFailedLoading(error.toString())),
           ),
         ),
         AsyncLoading() => const Center(child: Loader()),
@@ -92,7 +92,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> with SingleTickerPr
         AsyncError(:final error) => Center(
           child: Padding(
             padding: Theming.paddingAll,
-            child: Text('${l10n.errorFailedLoading}: ${error.toString()}'),
+            child: Text(l10n.errorFailedLoading(error.toString())),
           ),
         ),
         AsyncLoading() => const Center(child: Loader()),

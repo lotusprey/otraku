@@ -48,24 +48,22 @@ class Settings {
     advancedScoringEnabled:
         map['mediaListOptions']?['animeList']?['advancedScoringEnabled'] ?? false,
     restrictMessagesToFollowing: map['options']?['restrictMessagesToFollowing'] ?? false,
-    advancedScoreSections: List<String>.from(
-      map['mediaListOptions']?['animeList']?['advancedScoring'] ?? const <String>[],
+    advancedScoreSections: _nonNullElements(
+      map['mediaListOptions']?['animeList']?['advancedScoring'],
     ),
-    animeCustomLists: List<String>.from(
-      map['mediaListOptions']?['animeList']?['customLists'] ?? const <String>[],
-    ),
-    mangaCustomLists: List<String>.from(
-      map['mediaListOptions']?['mangaList']?['customLists'] ?? const <String>[],
-    ),
+    animeCustomLists: _nonNullElements(map['mediaListOptions']?['animeList']?['customLists']),
+    mangaCustomLists: _nonNullElements(map['mediaListOptions']?['mangaList']?['customLists']),
     disabledListActivity: {
       for (var activity in map['options']?['disabledListActivity'] ?? const [])
-        ?ListStatus.from(activity['type']): activity['disabled'],
+        ?ListStatus.from(activity['type']): activity['disabled'] ?? false,
     },
     notificationOptions: {
       for (var option in map['options']?['notificationOptions'] ?? const [])
-        ?NotificationType.from(option['type']): option['enabled'],
+        ?NotificationType.from(option['type']): option['enabled'] ?? true,
     },
   );
+
+  static List<String> _nonNullElements(List<dynamic>? names) => [...?names?.whereType<String>()];
 
   factory Settings.empty() => Settings._(
     unreadNotifications: 0,

@@ -853,7 +853,7 @@ enum EntrySort {
   };
 
   /// Deserialize from API row order.
-  static EntrySort fromRowOrder(String key) => switch (key) {
+  static EntrySort fromRowOrder(String? key) => switch (key) {
     'score' => scoreDesc,
     'updatedAt' => updatedDesc,
     'id' => addedDesc,

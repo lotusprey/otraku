@@ -12,12 +12,12 @@ import 'package:otraku/feature/viewer/persistence_provider.dart';
 import 'package:otraku/feature/viewer/repository_provider.dart';
 import 'package:otraku/widget/layout/top_bar.dart';
 import 'package:otraku/widget/dialogs.dart';
-import 'package:otraku/feature/activity/activities_view.dart';
 import 'package:otraku/feature/activity/activity_view.dart';
 import 'package:otraku/feature/calendar/calendar_view.dart';
 import 'package:otraku/feature/character/character_view.dart';
 import 'package:otraku/feature/collection/collection_view.dart';
 import 'package:otraku/feature/favorites/favorites_view.dart';
+import 'package:otraku/feature/follows/follows_view.dart';
 import 'package:otraku/feature/home/home_model.dart';
 import 'package:otraku/feature/home/home_view.dart';
 import 'package:otraku/feature/media/media_view.dart';
@@ -80,9 +80,9 @@ class Routes {
 
   static String mangaCollection(int id) => '/collection/manga/$id';
 
-  static String activities(int id) => '/activities/$id';
-
   static String favorites(int id) => '/favorites/$id';
+
+  static String follows(int id) => '/follows/$id';
 
   static String social(int id) => '/social/$id';
 
@@ -219,17 +219,14 @@ class Routes {
         builder: (context, state) => CollectionView(int.parse(state.pathParameters['id']!), false),
       ),
       GoRoute(
-        path: '/activities/:id',
-        redirect: _parseIdOr404,
-        builder: (context, state) {
-          final userId = int.parse(state.pathParameters['id']!);
-          return ActivitiesView(UserActivitiesTag(userId));
-        },
-      ),
-      GoRoute(
         path: '/favorites/:id',
         redirect: _parseIdOr404,
         builder: (context, state) => FavoritesView(int.parse(state.pathParameters['id']!)),
+      ),
+      GoRoute(
+        path: '/follows/:id',
+        redirect: _parseIdOr404,
+        builder: (context, state) => FollowsView(int.parse(state.pathParameters['id']!)),
       ),
       GoRoute(
         path: '/social/:id',

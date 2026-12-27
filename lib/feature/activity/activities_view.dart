@@ -1,87 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons_plus/ionicons_plus.dart';
 import 'package:otraku/feature/activity/activities_model.dart';
 import 'package:otraku/feature/viewer/persistence_provider.dart';
-import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/routes.dart';
-import 'package:otraku/feature/activity/activity_filter_sheet.dart';
 import 'package:otraku/feature/activity/activities_provider.dart';
 import 'package:otraku/feature/activity/activity_card.dart';
-import 'package:otraku/feature/composition/composition_model.dart';
-import 'package:otraku/feature/composition/composition_view.dart';
 import 'package:otraku/feature/settings/settings_provider.dart';
 import 'package:otraku/feature/activity/activity_model.dart';
-import 'package:otraku/util/paged_controller.dart';
-import 'package:otraku/widget/layout/adaptive_scaffold.dart';
-import 'package:otraku/widget/layout/hiding_floating_action_button.dart';
-import 'package:otraku/widget/layout/top_bar.dart';
-import 'package:otraku/widget/sheets.dart';
 import 'package:otraku/widget/paged_view.dart';
-
-class ActivitiesView extends ConsumerStatefulWidget {
-  const ActivitiesView(this.tag);
-
-  final UserActivitiesTag tag;
-
-  @override
-  ConsumerState<ActivitiesView> createState() => _ActivitiesViewState();
-}
-
-class _ActivitiesViewState extends ConsumerState<ActivitiesView> {
-  late final _scrollCtrl = PagedController(
-    loadMore: () => ref.read(activitiesProvider(widget.tag).notifier).fetch(),
-  );
-
-  @override
-  void dispose() {
-    _scrollCtrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final viewerId = ref.watch(viewerIdProvider);
-    final l10n = AppLocalizations.of(context)!;
-    final userId = widget.tag.userId;
-
-    final floatingAction = viewerId != null
-        ? HidingFloatingActionButton(
-            key: const Key('post'),
-            scrollCtrl: _scrollCtrl,
-            child: FloatingActionButton(
-              tooltip: userId == viewerId ? l10n.postsAdd : l10n.postsAddMessage,
-              child: const Icon(Icons.edit_outlined),
-              onPressed: () => showSheet(
-                context,
-                CompositionView(
-                  tag: userId == viewerId
-                      ? const StatusActivityCompositionTag(id: null)
-                      : MessageActivityCompositionTag(id: null, recipientId: userId),
-                  onSaved: (map) => ref.read(activitiesProvider(widget.tag).notifier).prepend(map),
-                ),
-              ),
-            ),
-          )
-        : null;
-
-    return AdaptiveScaffold(
-      topBar: TopBar(
-        title: l10n.activities,
-        trailing: [
-          IconButton(
-            tooltip: l10n.filter,
-            icon: const Icon(Ionicons.funnel_outline),
-            onPressed: () => showActivityFilterSheet(context, ref, widget.tag),
-          ),
-        ],
-      ),
-      floatingAction: floatingAction,
-      child: ActivitiesSubView(widget.tag, _scrollCtrl),
-    );
-  }
-}
 
 class ActivitiesSubView extends StatefulWidget {
   const ActivitiesSubView(this.tag, this.scrollCtrl);

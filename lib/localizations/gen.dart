@@ -1131,6 +1131,12 @@ abstract class AppLocalizations {
   /// **'Requested'**
   String get followRequested;
 
+  /// No description provided for @follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows'**
+  String get follows;
+
   /// No description provided for @forum.
   ///
   /// In en, this message translates to:

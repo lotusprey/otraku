@@ -1,0 +1,106 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ionicons_plus/ionicons_plus.dart';
+import 'package:otraku/extension/scroll_controller_extension.dart';
+import 'package:otraku/feature/follows/follows_model.dart';
+import 'package:otraku/feature/follows/follows_provider.dart';
+import 'package:otraku/feature/user/user_item_grid.dart';
+import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/localizations/gen.dart';
+import 'package:otraku/util/paged_controller.dart';
+import 'package:otraku/util/theming.dart';
+import 'package:otraku/widget/layout/adaptive_scaffold.dart';
+import 'package:otraku/widget/layout/top_bar.dart';
+import 'package:otraku/widget/paged_view.dart';
+
+class FollowsView extends ConsumerStatefulWidget {
+  const FollowsView(this.id);
+
+  final int id;
+
+  @override
+  ConsumerState<FollowsView> createState() => _FollowsViewState();
+}
+
+class _FollowsViewState extends ConsumerState<FollowsView> with SingleTickerProviderStateMixin {
+  late final _tabCtrl = TabController(length: FollowsTab.values.length, vsync: this);
+  late final _scrollCtrl = PagedController(
+    loadMore: () =>
+        ref.read(followsProvider(widget.id).notifier).fetch(FollowsTab.values[_tabCtrl.index]),
+  );
+  late int _visualIndex = _tabCtrl.index;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabCtrl.animation?.addListener(() {
+      final i = _tabCtrl.animation!.value.round();
+      if (i != _visualIndex) setState(() => _visualIndex = i);
+    });
+  }
+
+  @override
+  void dispose() {
+    _tabCtrl.dispose();
+    _scrollCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final tab = FollowsTab.values[_visualIndex];
+
+    final options = ref.watch(persistenceProvider.select((s) => s.options));
+
+    final count = ref.watch(followsProvider(widget.id).select((s) => s.value?.getCount(tab) ?? 0));
+
+    final onRefresh = (invalidate) => invalidate(followsProvider(widget.id));
+
+    return AdaptiveScaffold(
+      topBar: TopBarAnimatedSwitcher(
+        TopBar(
+          key: Key('${tab.name}TopBar'),
+          title: tab.localize(l10n),
+          trailing: [
+            if (count > 0)
+              Padding(
+                padding: const .only(right: Theming.offset),
+                child: Text(count.toString(), style: TextTheme.of(context).titleSmall),
+              ),
+          ],
+        ),
+      ),
+      navigationConfig: NavigationConfig(
+        selected: _visualIndex,
+        onChanged: (i) => _tabCtrl.index = i,
+        onSame: (_) => _scrollCtrl.scrollToTop(),
+        items: {
+          FollowsTab.following.localize(l10n): Ionicons.people_circle,
+          FollowsTab.followers.localize(l10n): Ionicons.person_circle,
+        },
+      ),
+      child: TabBarView(
+        controller: _tabCtrl,
+        children: [
+          PagedView(
+            scrollCtrl: _scrollCtrl,
+            onRefresh: onRefresh,
+            provider: followsProvider(
+              widget.id,
+            ).select((s) => s.unwrapPrevious().whenData((data) => data.following)),
+            onData: (data) => UserItemGrid(data.items, highContrast: options.highContrast),
+          ),
+          PagedView(
+            scrollCtrl: _scrollCtrl,
+            onRefresh: onRefresh,
+            provider: followsProvider(
+              widget.id,
+            ).select((s) => s.unwrapPrevious().whenData((data) => data.followers)),
+            onData: (data) => UserItemGrid(data.items, highContrast: options.highContrast),
+          ),
+        ],
+      ),
+    );
+  }
+}

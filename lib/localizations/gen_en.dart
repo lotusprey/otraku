@@ -614,6 +614,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get followRequested => 'Requested';
 
   @override
+  String get follows => 'Follows';
+
+  @override
   String get forum => 'Forum';
 
   @override

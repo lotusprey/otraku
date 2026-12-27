@@ -226,16 +226,16 @@ class _ButtonRow extends StatelessWidget {
             : context.push(Routes.mangaCollection(userId)),
       ),
       _Button(
-        label: l10n.activities,
-        icon: Ionicons.chatbox,
-        highContrast: highContrast,
-        onTap: () => context.push(Routes.activities(userId)),
-      ),
-      _Button(
         label: l10n.social,
-        icon: Ionicons.people_circle,
+        icon: Ionicons.chatbubbles,
         highContrast: highContrast,
         onTap: () => context.push(Routes.social(userId)),
+      ),
+      _Button(
+        label: l10n.follows,
+        icon: Ionicons.people_circle,
+        highContrast: highContrast,
+        onTap: () => context.push(Routes.follows(userId)),
       ),
       _Button(
         label: l10n.favorites,

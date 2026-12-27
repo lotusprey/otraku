@@ -614,6 +614,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get followRequested => 'İstek Gönderildi';
 
   @override
+  String get follows => 'Takipler';
+
+  @override
   String get forum => 'Forum';
 
   @override

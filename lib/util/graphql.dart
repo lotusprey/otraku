@@ -533,10 +533,8 @@ abstract class GqlQuery {
     fragment studio on StudioConnection {pageInfo {hasNextPage total} nodes {id name}}
   ''';
 
-  static const social =
-      r'''
-    query Friends($userId: Int!, $page: Int = 1, $withFollowing: Boolean = false, $withFollowers: Boolean = false,
-        $withThreads: Boolean = false, $withComments: Boolean = false) {
+  static const follows = r'''
+    query Follows($userId: Int!, $page: Int = 1, $withFollowing: Boolean = false, $withFollowers: Boolean = false) {
       following: Page(page: $page) @include(if: $withFollowing) {
         pageInfo {hasNextPage total}
         following(userId: $userId, sort: USERNAME) {id name avatar {large}}
@@ -545,27 +543,8 @@ abstract class GqlQuery {
         pageInfo {hasNextPage total}
         followers(userId: $userId, sort: USERNAME) {id name avatar {large}}
       }
-      threads: Page(page: $page) @include(if: $withThreads) {
-        pageInfo {hasNextPage total}
-        threads(userId: $userId, sort: ID_DESC) {...thread}
-      }
-      comments: Page(page: $page) @include(if: $withComments) {
-        pageInfo {hasNextPage total}
-        threadComments(userId: $userId, sort: ID_DESC) {
-          id
-          comment
-          likeCount
-          isLiked
-          isLocked
-          createdAt
-          siteUrl
-          user {id name avatar {large}}
-          thread {id title}
-        }
-      }
     }
-  '''
-      '${_GqlFragment.thread}';
+  ''';
 
   static const activity =
       r'''
@@ -638,7 +617,7 @@ abstract class GqlQuery {
     query Forum($page: Int = 1, $search: String, $categoryId: Int, $mediaId: Int,
         $subscribed: Boolean, $userId: Int, $replyUserId: Int, $sort: [ThreadSort]) {
       Page(page: $page) {
-        pageInfo {hasNextPage}
+        pageInfo {hasNextPage total}
         threads(search: $search, categoryId: $categoryId, mediaCategoryId: $mediaId,
             subscribed: $subscribed, userId: $userId, replyUserId: $replyUserId, sort: $sort) {
           ...thread
@@ -698,6 +677,25 @@ abstract class GqlQuery {
         user {id name avatar {large}}
         thread {id title}
         childComments
+      }
+    }
+  ''';
+
+  static const commentPage = r'''
+    query Comments($userId: Int, $page: Int = 1) {
+      Page(page: $page) {
+        pageInfo {hasNextPage total}
+        threadComments(userId: $userId, sort: ID_DESC) {
+          id
+          comment
+          likeCount
+          isLiked
+          isLocked
+          createdAt
+          siteUrl
+          user {id name avatar {large}}
+          thread {id title}
+        }
       }
     }
   ''';

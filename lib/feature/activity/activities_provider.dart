@@ -127,28 +127,25 @@ class ActivitiesNotifier extends AsyncNotifier<Paged<Activity>> {
 
     if (err != null) return err;
 
-    final value = state.value;
-    if (value == null) return null;
-
-    for (int i = 0; i < value.items.length; i++) {
-      if (value.items[i].id == activity.id) {
-        // Unpin previously pinned activity.
-        if (value.items.length > 1) {
-          value.items[0].isPinned = false;
-        }
-
-        // Move newly pinned activity to the top.
-        for (int j = i - 1; j >= 0; j--) {
-          value.items[j + 1] = value.items[j];
-        }
-        value.items[0] = activity;
-
-        state = AsyncValue.data(
-          Paged(items: value.items, hasNext: value.hasNext, next: value.next),
-        );
-        break;
-      }
+    if (!activity.isPinned) {
+      replace(activity);
+      return null;
     }
+
+    final value = state.value;
+    if (value == null || !value.items.any((a) => a.id == activity.id)) return null;
+
+    final others = value.items.where((a) => a.id != activity.id).toList();
+
+    // The viewer can only have one pinned activity.
+    for (final other in others) {
+      if (other.isOwned) other.isPinned = false;
+    }
+
+    // Move the newly pinned activity to the top.
+    state = AsyncValue.data(
+      Paged(items: [activity, ...others], hasNext: value.hasNext, next: value.next),
+    );
 
     return null;
   }

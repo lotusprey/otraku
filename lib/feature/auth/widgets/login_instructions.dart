@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:otraku/feature/auth/account_picker.dart';
+import 'package:otraku/feature/auth/widgets/account_picker.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/theming.dart';
 import 'package:otraku/widget/dialogs.dart';

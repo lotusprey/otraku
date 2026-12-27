@@ -7,11 +7,11 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:otraku/feature/viewer/persistence_model.dart';
 import 'package:otraku/feature/viewer/persistence_provider.dart';
-import 'package:otraku/feature/viewer/repository_provider.dart';
+import 'package:otraku/feature/repository/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/localizations/gen_en.dart';
 import 'package:otraku/util/routes.dart';
-import 'package:otraku/feature/notification/notifications_model.dart';
+import 'package:otraku/feature/notification_page/model.dart';
 import 'package:otraku/util/graphql.dart';
 import 'package:workmanager/workmanager.dart';
 

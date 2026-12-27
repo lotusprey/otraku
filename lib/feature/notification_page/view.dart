@@ -7,13 +7,14 @@ import 'package:ionicons_plus/ionicons_plus.dart';
 import 'package:otraku/extension/build_context_extension.dart';
 import 'package:otraku/extension/card_extension.dart';
 import 'package:otraku/extension/snack_bar_extension.dart';
-import 'package:otraku/feature/notification/notifications_filter_model.dart';
+import 'package:otraku/feature/notification_page/filter/model.dart';
+import 'package:otraku/feature/notification_page/filter/view.dart';
 import 'package:otraku/feature/viewer/persistence_provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/routes.dart';
-import 'package:otraku/feature/notification/notifications_filter_provider.dart';
-import 'package:otraku/feature/notification/notifications_model.dart';
-import 'package:otraku/feature/notification/notifications_provider.dart';
+import 'package:otraku/feature/notification_page/filter/provider.dart';
+import 'package:otraku/feature/notification_page/model.dart';
+import 'package:otraku/feature/notification_page/provider.dart';
 import 'package:otraku/util/background_worker.dart';
 import 'package:otraku/util/paged_controller.dart';
 import 'package:otraku/feature/edit/edit_view.dart';
@@ -77,7 +78,7 @@ class _NotificationsViewState extends ConsumerState<NotificationsView> {
               scrollCtrl: _scrollCtrl,
               child: FloatingActionButton(
                 tooltip: l10n.filter,
-                onPressed: () => _showFilterSheet(l10n),
+                onPressed: () => showSheet(context, const NotificationPageFilterSheet()),
                 child: const Icon(Ionicons.funnel_outline),
               ),
             )
@@ -96,31 +97,6 @@ class _NotificationsViewState extends ConsumerState<NotificationsView> {
                 Expanded(child: content),
               ],
             ),
-    );
-  }
-
-  void _showFilterSheet(AppLocalizations l10n) {
-    showSheet(
-      context,
-      Consumer(
-        builder: (context, ref, _) {
-          final index = ref.read(notificationsFilterProvider.notifier).state.index;
-
-          return SimpleSheet(
-            initialHeight: PillSelector.expectedMinHeight(NotificationsFilter.values.length),
-            builder: (context, scrollCtrl) => PillSelector(
-              scrollCtrl: scrollCtrl,
-              selected: index,
-              onTap: (i) {
-                ref.read(notificationsFilterProvider.notifier).state =
-                    NotificationsFilter.values[i];
-                Navigator.pop(context);
-              },
-              items: NotificationsFilter.values.map((v) => Text(v.localize(l10n))).toList(),
-            ),
-          );
-        },
-      ),
     );
   }
 }

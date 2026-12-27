@@ -18,7 +18,7 @@ import 'package:otraku/feature/feed/feed_top_bar.dart';
 import 'package:otraku/feature/home/home_model.dart';
 import 'package:otraku/feature/home/home_provider.dart';
 import 'package:otraku/feature/settings/settings_provider.dart';
-import 'package:otraku/feature/tag/tag_provider.dart';
+import 'package:otraku/feature/tag/provider.dart';
 import 'package:otraku/feature/user/user_providers.dart';
 import 'package:otraku/feature/user/user_view.dart';
 import 'package:otraku/feature/viewer/persistence_provider.dart';

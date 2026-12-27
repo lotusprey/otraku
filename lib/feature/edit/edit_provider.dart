@@ -7,7 +7,7 @@ import 'package:otraku/feature/edit/edit_model.dart';
 import 'package:otraku/feature/media/media_provider.dart';
 import 'package:otraku/feature/settings/settings_provider.dart';
 import 'package:otraku/feature/viewer/persistence_provider.dart';
-import 'package:otraku/feature/viewer/repository_provider.dart';
+import 'package:otraku/feature/repository/provider.dart';
 import 'package:otraku/util/graphql.dart';
 
 final entryEditProvider = AsyncNotifierProvider.autoDispose

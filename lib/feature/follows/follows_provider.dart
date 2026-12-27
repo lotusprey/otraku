@@ -6,7 +6,7 @@ import 'package:otraku/extension/future_extension.dart';
 import 'package:otraku/feature/follows/follows_model.dart';
 import 'package:otraku/feature/user/user_item_model.dart';
 import 'package:otraku/feature/viewer/persistence_provider.dart';
-import 'package:otraku/feature/viewer/repository_provider.dart';
+import 'package:otraku/feature/repository/provider.dart';
 import 'package:otraku/util/graphql.dart';
 import 'package:otraku/util/paged.dart';
 

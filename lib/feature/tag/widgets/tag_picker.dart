@@ -9,8 +9,8 @@ import 'package:otraku/widget/grid/chip_grid.dart';
 import 'package:otraku/widget/loaders.dart';
 import 'package:otraku/widget/sheets.dart';
 import 'package:otraku/widget/shadowed_overflow_list.dart';
-import 'package:otraku/feature/tag/tag_model.dart';
-import 'package:otraku/feature/tag/tag_provider.dart';
+import 'package:otraku/feature/tag/model.dart';
+import 'package:otraku/feature/tag/provider.dart';
 
 class TagPicker extends StatefulWidget {
   const TagPicker({

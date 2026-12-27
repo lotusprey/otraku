@@ -1,6 +1,6 @@
 import 'package:otraku/feature/collection/collection_models.dart';
 import 'package:otraku/feature/media/media_models.dart';
-import 'package:otraku/feature/notification/notifications_model.dart';
+import 'package:otraku/feature/notification_page/model.dart';
 import 'package:otraku/localizations/gen.dart';
 
 /// Some fields are modifiable to allow for quick and simple edits.

@@ -7,7 +7,7 @@ import 'package:otraku/feature/viewer/persistence_provider.dart';
 import 'package:otraku/util/paged.dart';
 import 'package:otraku/feature/studio/studio_filter_provider.dart';
 import 'package:otraku/feature/studio/studio_model.dart';
-import 'package:otraku/feature/viewer/repository_provider.dart';
+import 'package:otraku/feature/repository/provider.dart';
 import 'package:otraku/util/graphql.dart';
 
 final studioProvider = AsyncNotifierProvider.autoDispose.family<StudioNotifier, Studio, int>(

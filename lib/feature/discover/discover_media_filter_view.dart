@@ -8,7 +8,7 @@ import 'package:otraku/feature/viewer/persistence_provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/widget/dialogs.dart';
 import 'package:otraku/widget/input/chip_selector.dart';
-import 'package:otraku/feature/tag/tag_picker.dart';
+import 'package:otraku/feature/tag/widgets/tag_picker.dart';
 import 'package:otraku/widget/input/year_range_picker.dart';
 import 'package:otraku/feature/media/media_models.dart';
 import 'package:otraku/util/theming.dart';

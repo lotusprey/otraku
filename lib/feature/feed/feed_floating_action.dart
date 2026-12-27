@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:otraku/feature/activity/activities_model.dart';
 import 'package:otraku/feature/activity/activities_provider.dart';
-import 'package:otraku/feature/composition/composition_model.dart';
-import 'package:otraku/feature/composition/composition_view.dart';
+import 'package:otraku/feature/composition/model.dart';
+import 'package:otraku/feature/composition/view.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/widget/sheets.dart';
 

@@ -16,10 +16,10 @@ import 'package:otraku/widget/layout/top_bar.dart';
 import 'package:otraku/extension/snack_bar_extension.dart';
 import 'package:otraku/widget/paged_view.dart';
 import 'package:otraku/widget/text_rail.dart';
-import 'package:otraku/feature/calendar/calendar_filter_provider.dart';
-import 'package:otraku/feature/calendar/calendar_filter_sheet.dart';
-import 'package:otraku/feature/calendar/calendar_models.dart';
-import 'package:otraku/feature/calendar/calendar_provider.dart';
+import 'package:otraku/feature/calendar/filter/provider.dart';
+import 'package:otraku/feature/calendar/filter/view.dart';
+import 'package:otraku/feature/calendar/model.dart';
+import 'package:otraku/feature/calendar/provider.dart';
 
 class CalendarView extends StatefulWidget {
   const CalendarView();

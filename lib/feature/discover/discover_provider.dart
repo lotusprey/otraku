@@ -12,7 +12,7 @@ import 'package:otraku/feature/discover/discover_model.dart';
 import 'package:otraku/feature/review/review_models.dart';
 import 'package:otraku/feature/settings/settings_provider.dart';
 import 'package:otraku/feature/viewer/persistence_provider.dart';
-import 'package:otraku/feature/viewer/repository_provider.dart';
+import 'package:otraku/feature/repository/provider.dart';
 import 'package:otraku/util/graphql.dart';
 
 final discoverProvider = AsyncNotifierProvider.autoDispose

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ionicons_plus/ionicons_plus.dart';
-import 'package:otraku/feature/auth/account_picker.dart';
+import 'package:otraku/feature/auth/widgets/account_picker.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/routes.dart';
 import 'package:otraku/feature/user/user_model.dart';

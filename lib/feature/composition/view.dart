@@ -6,14 +6,14 @@ import 'package:otraku/feature/viewer/persistence_provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/debounce.dart';
 import 'package:otraku/util/markdown.dart';
-import 'package:otraku/feature/composition/composition_model.dart';
+import 'package:otraku/feature/composition/model.dart';
 import 'package:otraku/util/theming.dart';
 import 'package:otraku/widget/html_content.dart';
 import 'package:otraku/widget/layout/navigation_tool.dart';
 import 'package:otraku/widget/loaders.dart';
 import 'package:otraku/widget/sheets.dart';
 import 'package:otraku/extension/snack_bar_extension.dart';
-import 'package:otraku/feature/composition/composition_provider.dart';
+import 'package:otraku/feature/composition/provider.dart';
 
 class CompositionView extends StatelessWidget {
   const CompositionView({required this.tag, required this.onSaved, this.defaultText = ''});

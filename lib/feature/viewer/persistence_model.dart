@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:otraku/extension/enum_extension.dart';
 import 'package:otraku/feature/activity/activities_filter_model.dart';
-import 'package:otraku/feature/calendar/calendar_models.dart';
+import 'package:otraku/feature/calendar/filter/model.dart';
 import 'package:otraku/feature/collection/collection_filter_model.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
 import 'package:otraku/feature/discover/discover_filter_model.dart';

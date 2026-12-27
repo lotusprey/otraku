@@ -6,7 +6,7 @@ import 'package:otraku/feature/viewer/persistence_provider.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
 import 'package:otraku/feature/home/home_provider.dart';
 import 'package:otraku/feature/media/media_models.dart';
-import 'package:otraku/feature/viewer/repository_provider.dart';
+import 'package:otraku/feature/repository/provider.dart';
 import 'package:otraku/util/graphql.dart';
 
 final collectionProvider = AsyncNotifierProvider.autoDispose

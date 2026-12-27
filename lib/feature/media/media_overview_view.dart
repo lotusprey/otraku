@@ -6,7 +6,7 @@ import 'package:otraku/extension/action_chip_extension.dart';
 import 'package:otraku/extension/card_extension.dart';
 import 'package:otraku/feature/discover/discover_filter_model.dart';
 import 'package:otraku/feature/media/media_provider.dart';
-import 'package:otraku/feature/tag/tag_model.dart';
+import 'package:otraku/feature/tag/model.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/routes.dart';
 import 'package:otraku/util/theming.dart';

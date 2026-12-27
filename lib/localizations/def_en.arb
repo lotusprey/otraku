@@ -289,6 +289,7 @@
     "followRequestCancelQuestion": "Withdraw the follow request?",
     "followRequestNote": "Note (optional)",
     "followRequested": "Requested",
+    "followRequests": "Requests",
     "follows": "Follows",
     "forum": "Forum",
     "likes": "Likes",
@@ -476,6 +477,7 @@
             }
         }
     },
+    "mutuals": "Mutuals",
     "noEntries": "No entries",
     "noResults": "No results",
     "noReplies": "No replies",

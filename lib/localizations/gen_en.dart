@@ -614,6 +614,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get followRequested => 'Requested';
 
   @override
+  String get followRequests => 'Requests';
+
+  @override
   String get follows => 'Follows';
 
   @override
@@ -1003,6 +1006,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String numberMaximum(num number) {
     return 'Maximum $number';
   }
+
+  @override
+  String get mutuals => 'Mutuals';
 
   @override
   String get noEntries => 'No entries';

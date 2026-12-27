@@ -614,6 +614,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get followRequested => 'İstek Gönderildi';
 
   @override
+  String get followRequests => 'İstekler';
+
+  @override
   String get follows => 'Takipler';
 
   @override
@@ -1003,6 +1006,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String numberMaximum(num number) {
     return 'En fazla $number';
   }
+
+  @override
+  String get mutuals => 'Karşılıklı';
 
   @override
   String get noEntries => 'Girdi yok';

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ionicons_plus/ionicons_plus.dart';
 import 'package:otraku/extension/scroll_controller_extension.dart';
+import 'package:otraku/feature/follows/follow_request_list.dart';
 import 'package:otraku/feature/follows/follows_model.dart';
 import 'package:otraku/feature/follows/follows_provider.dart';
 import 'package:otraku/feature/user/user_item_grid.dart';
@@ -23,10 +24,13 @@ class FollowsView extends ConsumerStatefulWidget {
 }
 
 class _FollowsViewState extends ConsumerState<FollowsView> with SingleTickerProviderStateMixin {
-  late final _tabCtrl = TabController(length: FollowsTab.values.length, vsync: this);
+  /// Follow requests are only visible to their recipient.
+  late final _tabs = ref.read(viewerIdProvider) == widget.id
+      ? FollowsTab.values
+      : FollowsTab.values.where((t) => t != .requests).toList();
+  late final _tabCtrl = TabController(length: _tabs.length, vsync: this);
   late final _scrollCtrl = PagedController(
-    loadMore: () =>
-        ref.read(followsProvider(widget.id).notifier).fetch(FollowsTab.values[_tabCtrl.index]),
+    loadMore: () => ref.read(followsProvider(widget.id).notifier).fetch(_tabs[_tabCtrl.index]),
   );
   late int _visualIndex = _tabCtrl.index;
 
@@ -49,7 +53,7 @@ class _FollowsViewState extends ConsumerState<FollowsView> with SingleTickerProv
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final tab = FollowsTab.values[_visualIndex];
+    final tab = _tabs[_visualIndex];
 
     final options = ref.watch(persistenceProvider.select((s) => s.options));
 
@@ -77,28 +81,53 @@ class _FollowsViewState extends ConsumerState<FollowsView> with SingleTickerProv
         onSame: (_) => _scrollCtrl.scrollToTop(),
         items: {
           FollowsTab.following.localize(l10n): Ionicons.people_circle,
+          FollowsTab.mutuals.localize(l10n): Ionicons.swap_horizontal,
           FollowsTab.followers.localize(l10n): Ionicons.person_circle,
+          FollowsTab.requests.localize(l10n): Ionicons.person_add_outline,
         },
       ),
       child: TabBarView(
         controller: _tabCtrl,
         children: [
-          PagedView(
-            scrollCtrl: _scrollCtrl,
-            onRefresh: onRefresh,
-            provider: followsProvider(
-              widget.id,
-            ).select((s) => s.unwrapPrevious().whenData((data) => data.following)),
-            onData: (data) => UserItemGrid(data.items, highContrast: options.highContrast),
-          ),
-          PagedView(
-            scrollCtrl: _scrollCtrl,
-            onRefresh: onRefresh,
-            provider: followsProvider(
-              widget.id,
-            ).select((s) => s.unwrapPrevious().whenData((data) => data.followers)),
-            onData: (data) => UserItemGrid(data.items, highContrast: options.highContrast),
-          ),
+          for (final tab in _tabs)
+            switch (tab) {
+              .following => PagedView(
+                scrollCtrl: _scrollCtrl,
+                onRefresh: onRefresh,
+                provider: followsProvider(
+                  widget.id,
+                ).select((s) => s.unwrapPrevious().whenData((data) => data.following)),
+                onData: (data) => UserItemGrid(data.items, highContrast: options.highContrast),
+              ),
+              .mutuals => PagedView(
+                scrollCtrl: _scrollCtrl,
+                onRefresh: onRefresh,
+                provider: followsProvider(
+                  widget.id,
+                ).select((s) => s.unwrapPrevious().whenData((data) => data.mutuals)),
+                onData: (data) => UserItemGrid(data.items, highContrast: options.highContrast),
+              ),
+              .followers => PagedView(
+                scrollCtrl: _scrollCtrl,
+                onRefresh: onRefresh,
+                provider: followsProvider(
+                  widget.id,
+                ).select((s) => s.unwrapPrevious().whenData((data) => data.followers)),
+                onData: (data) => UserItemGrid(data.items, highContrast: options.highContrast),
+              ),
+              .requests => PagedView(
+                scrollCtrl: _scrollCtrl,
+                onRefresh: onRefresh,
+                provider: followsProvider(
+                  widget.id,
+                ).select((s) => s.unwrapPrevious().whenData((data) => data.requests)),
+                onData: (data) => FollowRequestList(
+                  data.items,
+                  highContrast: options.highContrast,
+                  answer: ref.read(followsProvider(widget.id).notifier).answerRequest,
+                ),
+              ),
+            },
         ],
       ),
     );

@@ -534,14 +534,23 @@ abstract class GqlQuery {
   ''';
 
   static const follows = r'''
-    query Follows($userId: Int!, $page: Int = 1, $withFollowing: Boolean = false, $withFollowers: Boolean = false) {
+    query Follows($userId: Int!, $page: Int = 1, $withFollowing: Boolean = false, $withMutuals: Boolean = false,
+        $withFollowers: Boolean = false, $withRequests: Boolean = false) {
       following: Page(page: $page) @include(if: $withFollowing) {
         pageInfo {hasNextPage total}
         following(userId: $userId, sort: USERNAME) {id name avatar {large}}
       }
+      mutuals: Page(page: $page) @include(if: $withMutuals) {
+        pageInfo {hasNextPage total}
+        mutualFollowers(userId: $userId, sort: USERNAME) {id name avatar {large}}
+      }
       followers: Page(page: $page) @include(if: $withFollowers) {
         pageInfo {hasNextPage total}
         followers(userId: $userId, sort: USERNAME) {id name avatar {large}}
+      }
+      requests: Page(page: $page, perPage: 50) @include(if: $withRequests) {
+        pageInfo {hasNextPage total}
+        followRequests {id name avatar {large} followRequestNote}
       }
     }
   ''';

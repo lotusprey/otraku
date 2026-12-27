@@ -1131,6 +1131,12 @@ abstract class AppLocalizations {
   /// **'Requested'**
   String get followRequested;
 
+  /// No description provided for @followRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get followRequests;
+
   /// No description provided for @follows.
   ///
   /// In en, this message translates to:
@@ -1826,6 +1832,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Maximum {number}'**
   String numberMaximum(num number);
+
+  /// No description provided for @mutuals.
+  ///
+  /// In en, this message translates to:
+  /// **'Mutuals'**
+  String get mutuals;
 
   /// No description provided for @noEntries.
   ///

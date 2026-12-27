@@ -6,7 +6,10 @@
 			"extensions": [
 				"Dart-Code.dart-code",
 				"Dart-Code.flutter"
-			]
+			],
+			"settings": {
+				"dart.flutterSdkPath": "/opt/flutter"
+			}
 		}
 	},
 	"remoteEnv": {

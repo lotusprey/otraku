@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:otraku/feature/forum/forum_filter_model.dart';
 import 'package:otraku/feature/forum/forum_filter_provider.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/theming.dart';
 import 'package:otraku/widget/input/chip_selector.dart';

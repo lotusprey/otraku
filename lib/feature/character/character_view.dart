@@ -8,7 +8,7 @@ import 'package:otraku/feature/character/character_anime_view.dart';
 import 'package:otraku/feature/character/character_manga_view.dart';
 import 'package:otraku/feature/character/character_provider.dart';
 import 'package:otraku/feature/character/character_overview_view.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/paged_controller.dart';
 import 'package:otraku/util/theming.dart';

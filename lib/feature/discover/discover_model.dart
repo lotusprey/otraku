@@ -4,7 +4,7 @@ import 'package:otraku/feature/media/media_models.dart';
 import 'package:otraku/feature/staff/staff_item_model.dart';
 import 'package:otraku/feature/studio/studio_item_model.dart';
 import 'package:otraku/feature/user/user_item_model.dart';
-import 'package:otraku/feature/viewer/persistence_model.dart';
+import 'package:otraku/feature/persistence/model.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/paged.dart';
 import 'package:otraku/feature/collection/collection_models.dart';

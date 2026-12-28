@@ -1,4 +1,4 @@
-import 'package:otraku/feature/viewer/persistence_model.dart';
+import 'package:otraku/feature/persistence/model.dart';
 import 'package:otraku/util/paged.dart';
 
 class Favorites {

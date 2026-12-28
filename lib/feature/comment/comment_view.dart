@@ -8,7 +8,7 @@ import 'package:otraku/feature/comment/comment_provider.dart';
 import 'package:otraku/feature/comment/comment_tile.dart';
 import 'package:otraku/feature/composition/model.dart';
 import 'package:otraku/feature/composition/view.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/routes.dart';
 import 'package:otraku/util/theming.dart';

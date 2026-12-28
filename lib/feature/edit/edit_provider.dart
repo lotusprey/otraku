@@ -6,7 +6,7 @@ import 'package:otraku/feature/collection/collection_provider.dart';
 import 'package:otraku/feature/edit/edit_model.dart';
 import 'package:otraku/feature/media/media_provider.dart';
 import 'package:otraku/feature/settings/settings_provider.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/feature/repository/provider.dart';
 import 'package:otraku/util/graphql.dart';
 

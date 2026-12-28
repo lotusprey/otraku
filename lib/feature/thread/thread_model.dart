@@ -1,6 +1,6 @@
 import 'package:otraku/extension/date_time_extension.dart';
 import 'package:otraku/feature/comment/comment_model.dart';
-import 'package:otraku/feature/viewer/persistence_model.dart';
+import 'package:otraku/feature/persistence/model.dart';
 import 'package:otraku/util/markdown.dart';
 
 class Thread {

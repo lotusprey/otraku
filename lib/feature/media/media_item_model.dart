@@ -1,4 +1,4 @@
-import 'package:otraku/feature/viewer/persistence_model.dart';
+import 'package:otraku/feature/persistence/model.dart';
 
 class MediaItem {
   const MediaItem._({required this.id, required this.name, required this.imageUrl});

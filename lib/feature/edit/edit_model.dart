@@ -31,11 +31,11 @@ class EntryEdit {
       }
     } else {
       if (map['type'] == 'ANIME') {
-        for (final listName in settings.animeCustomLists) {
+        for (final listName in settings.animeCustomLists.names) {
           customLists[listName] = false;
         }
       } else {
-        for (final listName in settings.mangaCustomLists) {
+        for (final listName in settings.mangaCustomLists.names) {
           customLists[listName] = false;
         }
       }

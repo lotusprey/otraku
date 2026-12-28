@@ -4,7 +4,7 @@ import 'package:otraku/extension/date_time_extension.dart';
 import 'package:otraku/extension/iterable_extension.dart';
 import 'package:otraku/extension/string_extension.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
-import 'package:otraku/feature/viewer/persistence_model.dart';
+import 'package:otraku/feature/persistence/model.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/markdown.dart';
 import 'package:otraku/util/paged.dart';

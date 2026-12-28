@@ -913,7 +913,15 @@ abstract class GqlMutation {
   ''';
 
   static const removeEntry = r'''
-    mutation RemoveEntry($entryId: Int) {DeleteMediaListEntry(id: $entryId) {deleted}}
+    mutation RemoveEntry($entryId: Int) {
+      DeleteMediaListEntry(id: $entryId) {deleted}
+    }
+  ''';
+
+  static const deleteCustomList = r'''
+    mutation DeleteCustomList($name: String, $type: MediaType) {
+      DeleteCustomList(customList: $name, type: $type) {deleted}
+    }
   ''';
 
   static const updateSettings =

@@ -122,16 +122,23 @@ class SettingsContentSubview extends StatelessWidget {
               onChanged: (val) => settings.splitCompletedAnime = val!,
             ),
             ListTile(
-              title: Text(l10n.settingsListsCustomListsAnime(settings.animeCustomLists.length)),
+              title: Text(
+                l10n.settingsListsCustomListsAnime(settings.animeCustomLists.names.length),
+              ),
               leading: const Icon(Ionicons.film_outline),
               onTap: () => showSheet(
                 context,
                 SimpleSheet(
                   initialHeight: sheetInitialHeight,
                   builder: (context, scrollCtrl) => _ListManagement(
-                    title: l10n.settingsListsCustomListsAnime(settings.animeCustomLists.length),
+                    title: l10n.settingsListsCustomListsAnime(
+                      settings.animeCustomLists.names.length,
+                    ),
                     label: l10n.settingsListsCustomListsAnime(1),
-                    items: settings.animeCustomLists,
+                    items: () => settings.animeCustomLists.names,
+                    onAdded: settings.animeCustomLists.add,
+                    onRenamed: settings.animeCustomLists.rename,
+                    onRemoved: settings.animeCustomLists.remove,
                     scrollCtrl: scrollCtrl,
                   ),
                 ),
@@ -143,16 +150,23 @@ class SettingsContentSubview extends StatelessWidget {
               onChanged: (val) => settings.splitCompletedManga = val!,
             ),
             ListTile(
-              title: Text(l10n.settingsListsCustomListsManga(settings.mangaCustomLists.length)),
+              title: Text(
+                l10n.settingsListsCustomListsManga(settings.mangaCustomLists.names.length),
+              ),
               leading: const Icon(Ionicons.book_outline),
               onTap: () => showSheet(
                 context,
                 SimpleSheet(
                   initialHeight: sheetInitialHeight,
                   builder: (context, scrollCtrl) => _ListManagement(
-                    title: l10n.settingsListsCustomListsManga(settings.mangaCustomLists.length),
+                    title: l10n.settingsListsCustomListsManga(
+                      settings.mangaCustomLists.names.length,
+                    ),
                     label: l10n.settingsListsCustomListsManga(1),
-                    items: settings.mangaCustomLists,
+                    items: () => settings.mangaCustomLists.names,
+                    onAdded: settings.mangaCustomLists.add,
+                    onRenamed: settings.mangaCustomLists.rename,
+                    onRemoved: settings.mangaCustomLists.remove,
                     scrollCtrl: scrollCtrl,
                   ),
                 ),
@@ -177,7 +191,13 @@ class SettingsContentSubview extends StatelessWidget {
                       settings.advancedScoreSections.length,
                     ),
                     label: l10n.settingsListsScoringAdvancedSections(1),
-                    items: settings.advancedScoreSections,
+                    items: () => settings.advancedScoreSections,
+                    onAdded: settings.advancedScoreSections.add,
+                    onRenamed: (name, newName) {
+                      final sections = settings.advancedScoreSections;
+                      sections[sections.indexOf(name)] = newName;
+                    },
+                    onRemoved: settings.advancedScoreSections.remove,
                     scrollCtrl: scrollCtrl,
                   ),
                 ),
@@ -258,12 +278,18 @@ class _ListManagement extends StatefulWidget {
     required this.title,
     required this.label,
     required this.items,
+    required this.onAdded,
+    required this.onRenamed,
+    required this.onRemoved,
     required this.scrollCtrl,
   });
 
   final String title;
   final String label;
-  final List<String> items;
+  final List<String> Function() items;
+  final void Function(String name) onAdded;
+  final void Function(String name, String newName) onRenamed;
+  final void Function(String name) onRemoved;
   final ScrollController scrollCtrl;
 
   @override
@@ -274,7 +300,7 @@ class _ListManagementState extends State<_ListManagement> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final items = widget.items;
+    final items = widget.items();
 
     return Column(
       mainAxisSize: .min,
@@ -303,7 +329,7 @@ class _ListManagementState extends State<_ListManagement> {
                   );
 
                   if (newItem != null) {
-                    setState(() => items.add(newItem));
+                    setState(() => widget.onAdded(newItem));
                   }
                 },
               ),
@@ -323,7 +349,7 @@ class _ListManagementState extends State<_ListManagement> {
                 IconButton(
                   tooltip: l10n.actionRemove,
                   icon: const Icon(Icons.delete_rounded),
-                  onPressed: () => setState(() => items.removeAt(i)),
+                  onPressed: () => setState(() => widget.onRemoved(items[i])),
                 ),
                 IconButton(
                   tooltip: l10n.actionRename,
@@ -340,7 +366,7 @@ class _ListManagementState extends State<_ListManagement> {
                     );
 
                     if (renamedItem != null) {
-                      setState(() => items[i] = renamedItem);
+                      setState(() => widget.onRenamed(items[i], renamedItem));
                     }
                   },
                 ),

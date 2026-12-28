@@ -7,7 +7,7 @@ import 'package:otraku/feature/activity/activity_model.dart';
 import 'package:otraku/feature/activity/activity_provider.dart';
 import 'package:otraku/feature/composition/model.dart';
 import 'package:otraku/feature/composition/view.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/routes.dart';
 import 'package:otraku/util/theming.dart';
@@ -115,7 +115,10 @@ class ReplyCard extends StatelessWidget {
           onTap: () => showSheet(
             context,
             CompositionView(
-              tag: ActivityReplyCompositionTag(id: reply.id, activityId: activityId),
+              tag: ActivityReplyCompositionTag(
+                id: reply.id,
+                activityId: ref.read(activityProvider(activityId).notifier).activityId,
+              ),
               onSaved: (map) {
                 ref.read(activityProvider(activityId).notifier).replaceReply(map);
                 Navigator.pop(context);
@@ -173,7 +176,10 @@ class _ReplyMentionButton extends StatelessWidget {
             context,
             CompositionView(
               defaultText: '@$username ',
-              tag: ActivityReplyCompositionTag(id: null, activityId: activityId),
+              tag: ActivityReplyCompositionTag(
+                id: null,
+                activityId: ref.read(activityProvider(activityId).notifier).activityId,
+              ),
               onSaved: (map) => ref.read(activityProvider(activityId).notifier).appendReply(map),
             ),
           ),

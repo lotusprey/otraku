@@ -5,7 +5,7 @@ import 'package:otraku/extension/future_extension.dart';
 import 'package:otraku/feature/notification_page/filter/model.dart';
 import 'package:otraku/feature/notification_page/filter/provider.dart';
 import 'package:otraku/feature/notification_page/model.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/util/paged.dart';
 import 'package:otraku/feature/repository/provider.dart';
 import 'package:otraku/util/graphql.dart';

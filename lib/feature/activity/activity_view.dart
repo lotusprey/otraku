@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ionicons_plus/ionicons_plus.dart';
 import 'package:otraku/feature/activity/activities_model.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/routes.dart';
 import 'package:otraku/util/theming.dart';
@@ -61,7 +61,7 @@ class _ActivityViewState extends ConsumerState<ActivityView> {
           onPressed: () => showSheet(
             context,
             CompositionView(
-              tag: ActivityReplyCompositionTag(id: null, activityId: widget.id),
+              tag: ActivityReplyCompositionTag(id: null, activityId: activity?.id ?? widget.id),
               onSaved: (map) => ref.read(activityProvider(widget.id).notifier).appendReply(map),
             ),
           ),
@@ -265,7 +265,7 @@ class _View extends ConsumerWidget {
       context,
       CompositionView(
         defaultText: '@${activity.authorName} ',
-        tag: ActivityReplyCompositionTag(id: null, activityId: id),
+        tag: ActivityReplyCompositionTag(id: null, activityId: activity.id),
         onSaved: (map) => ref.read(activityProvider(id).notifier).appendReply(map),
       ),
     );

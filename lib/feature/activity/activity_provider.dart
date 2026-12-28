@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:otraku/extension/future_extension.dart';
 import 'package:otraku/feature/activity/activity_model.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/feature/repository/provider.dart';
 import 'package:otraku/util/graphql.dart';
 import 'package:otraku/util/paged.dart';
@@ -17,6 +17,10 @@ class ActivityNotifier extends AsyncNotifier<ExpandedActivity> {
   final int arg;
 
   int? _viewerId;
+
+  /// If a list activity gets merged into a newer one, AniList returns the newer one instead,
+  /// so the actual id may differ from the requested [arg].
+  int get activityId => state.value?.activity.id ?? arg;
 
   @override
   FutureOr<ExpandedActivity> build() async {
@@ -32,17 +36,11 @@ class ActivityNotifier extends AsyncNotifier<ExpandedActivity> {
   Future<ExpandedActivity> _fetch(ExpandedActivity? oldState) async {
     final replies = oldState?.replies ?? const Paged();
 
-    final data = await ref.read(repositoryProvider).request(GqlQuery.activity, {
-      'id': arg,
+    var data = await ref.read(repositoryProvider).request(GqlQuery.activity, {
+      'id': oldState?.activity.id ?? arg,
       'page': replies.next,
       if (replies.next == 1) 'withActivity': true,
     });
-
-    final items = <ActivityReply>[];
-    for (final r in data['Page']['activityReplies']) {
-      final item = ActivityReply.maybe(r);
-      if (item != null) items.add(item);
-    }
 
     final activity =
         oldState?.activity ??
@@ -52,6 +50,20 @@ class ActivityNotifier extends AsyncNotifier<ExpandedActivity> {
           ref.read(persistenceProvider).options.imageQuality,
         );
     if (activity == null) throw StateError('Could not parse activity');
+
+    // The replies were requested with the id of an activity that has since been merged.
+    if (oldState == null && activity.id != arg) {
+      data = await ref.read(repositoryProvider).request(GqlQuery.activity, {
+        'id': activity.id,
+        'page': replies.next,
+      });
+    }
+
+    final items = <ActivityReply>[];
+    for (final r in data['Page']['activityReplies']) {
+      final item = ActivityReply.maybe(r);
+      if (item != null) items.add(item);
+    }
 
     return ExpandedActivity(
       activity,
@@ -113,7 +125,7 @@ class ActivityNotifier extends AsyncNotifier<ExpandedActivity> {
 
   Future<Object?> toggleLike() {
     return ref.read(repositoryProvider).request(GqlMutation.toggleLike, {
-      'id': arg,
+      'id': activityId,
       'type': 'ACTIVITY',
     }).getErrorOrNull();
   }
@@ -123,7 +135,7 @@ class ActivityNotifier extends AsyncNotifier<ExpandedActivity> {
     if (isSubscribed == null) return Future.value();
 
     return ref.read(repositoryProvider).request(GqlMutation.toggleActivitySubscription, {
-      'id': arg,
+      'id': activityId,
       'subscribe': isSubscribed,
     }).getErrorOrNull();
   }
@@ -133,7 +145,7 @@ class ActivityNotifier extends AsyncNotifier<ExpandedActivity> {
     if (isPinned == null) return Future.value();
 
     return ref.read(repositoryProvider).request(GqlMutation.toggleActivityPin, {
-      'id': arg,
+      'id': activityId,
       'pinned': isPinned,
     }).getErrorOrNull();
   }
@@ -147,7 +159,7 @@ class ActivityNotifier extends AsyncNotifier<ExpandedActivity> {
 
   Future<Object?> remove() {
     return ref.read(repositoryProvider).request(GqlMutation.deleteActivity, {
-      'id': arg,
+      'id': activityId,
     }).getErrorOrNull();
   }
 

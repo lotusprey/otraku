@@ -7,7 +7,7 @@ import 'package:otraku/feature/activity/activities_filter_model.dart';
 import 'package:otraku/feature/calendar/filter/model.dart';
 import 'package:otraku/feature/collection/collection_filter_model.dart';
 import 'package:otraku/feature/discover/discover_filter_model.dart';
-import 'package:otraku/feature/viewer/persistence_model.dart';
+import 'package:otraku/feature/persistence/model.dart';
 import 'package:otraku/util/background_worker.dart';
 import 'package:path_provider/path_provider.dart';
 

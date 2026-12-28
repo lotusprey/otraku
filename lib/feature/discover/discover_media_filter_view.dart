@@ -4,7 +4,7 @@ import 'package:otraku/extension/choice_chip_extransion.dart';
 import 'package:otraku/extension/filter_chip_extension.dart';
 import 'package:otraku/extension/iterable_extension.dart';
 import 'package:otraku/feature/discover/discover_filter_model.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/widget/dialogs.dart';
 import 'package:otraku/widget/input/chip_selector.dart';

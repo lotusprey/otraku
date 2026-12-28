@@ -8,6 +8,7 @@ import 'package:otraku/feature/composition/view.dart';
 import 'package:otraku/feature/comment/comment_tile.dart';
 import 'package:otraku/feature/forum/forum_filter_model.dart';
 import 'package:otraku/feature/forum/forum_filter_provider.dart';
+import 'package:otraku/feature/persistence/model.dart';
 import 'package:otraku/feature/thread/thread_model.dart';
 import 'package:otraku/feature/thread/thread_provider.dart';
 import 'package:otraku/feature/persistence/provider.dart';
@@ -61,7 +62,7 @@ class _ThreadViewState extends ConsumerState<ThreadView> {
     return AdaptiveScaffold(
       topBar: TopBar(
         trailing: thread.hasValue
-            ? _topBarTrailingContent(thread.value!, viewerId, l10n)
+            ? _topBarTrailingContent(thread.value!, viewerId, options, l10n)
             : const <Widget>[],
       ),
       floatingAction: HidingFloatingActionButton(
@@ -110,7 +111,12 @@ class _ThreadViewState extends ConsumerState<ThreadView> {
     );
   }
 
-  List<Widget> _topBarTrailingContent(Thread thread, int? viewerId, AppLocalizations l10n) => [
+  List<Widget> _topBarTrailingContent(
+    Thread thread,
+    int? viewerId,
+    Options options,
+    AppLocalizations l10n,
+  ) => [
     Expanded(
       child: GestureDetector(
         behavior: .opaque,
@@ -130,6 +136,15 @@ class _ThreadViewState extends ConsumerState<ThreadView> {
           ],
         ),
       ),
+    ),
+    IconButton(
+      tooltip: options.threadComSortNew ? l10n.reviewsSortNewest : l10n.reviewsSortOldest,
+      icon: Icon(
+        options.threadComSortNew ? Ionicons.arrow_down_outline : Ionicons.arrow_up_outline,
+      ),
+      onPressed: () => ref
+          .read(persistenceProvider.notifier)
+          .setOptions(options.copyWith(threadComSortNew: !options.threadComSortNew)),
     ),
     IconButton(
       tooltip: l10n.actionMore,

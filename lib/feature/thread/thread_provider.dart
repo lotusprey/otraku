@@ -16,11 +16,15 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
 
   final int arg;
 
+  String get _sort =>
+      ref.read(persistenceProvider).options.threadComSortNew ? 'CREATED_AT_DESC' : 'CREATED_AT';
+
   @override
   FutureOr<Thread> build() async {
     final data = await ref.read(repositoryProvider).request(GqlQuery.thread, {
       'id': arg,
       'withInfo': true,
+      'sort': _sort,
     });
 
     final options = ref.watch(persistenceProvider.select((s) => s.options));
@@ -39,6 +43,7 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
       final data = await ref.read(repositoryProvider).request(GqlQuery.thread, {
         'id': arg,
         'page': page,
+        'sort': _sort,
       });
 
       return value.withChangedCommentPage(data);
@@ -56,7 +61,8 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
     if (value == null) return;
 
     // If there's a new thread comment, it can only appear on the last page.
-    if (parentCommentId == null && value.commentPage != value.totalCommentPages) {
+    final newestFirst = ref.read(persistenceProvider).options.threadComSortNew;
+    if (parentCommentId == null && (newestFirst || value.commentPage != value.totalCommentPages)) {
       return;
     }
 

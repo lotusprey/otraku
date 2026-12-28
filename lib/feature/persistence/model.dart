@@ -203,6 +203,7 @@ class Options {
     required this.discoverItemView,
     required this.collectionItemView,
     required this.collectionPreviewItemView,
+    required this.threadComSortNew,
   });
 
   factory Options.empty() => const Options(
@@ -220,6 +221,7 @@ class Options {
     discoverItemView: .detailed,
     collectionItemView: .detailed,
     collectionPreviewItemView: .detailed,
+    threadComSortNew: false,
   );
 
   factory Options.fromPersistenceMap(Map<dynamic, dynamic> map) => Options(
@@ -237,6 +239,7 @@ class Options {
     discoverItemView: DiscoverItemView.values.getOrFirst(map['discoverItemView']),
     collectionItemView: .values.getOrFirst(map['collectionItemView']),
     collectionPreviewItemView: .values.getOrFirst(map['collectionPreviewItemView']),
+    threadComSortNew: map['threadComSortNew'] ?? false,
   );
 
   final ThemeMode themeMode;
@@ -253,6 +256,7 @@ class Options {
   final DiscoverItemView discoverItemView;
   final CollectionItemView collectionItemView;
   final CollectionItemView collectionPreviewItemView;
+  final bool threadComSortNew;
 
   Options copyWith({
     ThemeMode? themeMode,
@@ -269,6 +273,7 @@ class Options {
     DiscoverItemView? discoverItemView,
     CollectionItemView? collectionItemView,
     CollectionItemView? collectionPreviewItemView,
+    bool? threadComSortNew,
   }) => Options(
     themeMode: themeMode ?? this.themeMode,
     themeBase: themeBase == null ? this.themeBase : themeBase.$1,
@@ -284,6 +289,7 @@ class Options {
     discoverItemView: discoverItemView ?? this.discoverItemView,
     collectionItemView: collectionItemView ?? this.collectionItemView,
     collectionPreviewItemView: collectionPreviewItemView ?? this.collectionPreviewItemView,
+    threadComSortNew: threadComSortNew ?? this.threadComSortNew,
   );
 
   Map<String, dynamic> toPersistenceMap() => {
@@ -301,6 +307,7 @@ class Options {
     'discoverItemView': discoverItemView.index,
     'collectionItemView': collectionItemView.index,
     'collectionPreviewItemView': collectionPreviewItemView.index,
+    'threadComSortNew': threadComSortNew,
   };
 }
 

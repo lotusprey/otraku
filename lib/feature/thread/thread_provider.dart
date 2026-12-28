@@ -35,12 +35,20 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
     state = state.whenData((data) => data.withChangingCommentPage(page));
     state = const AsyncValue.loading();
 
-    final data = await ref.read(repositoryProvider).request(GqlQuery.thread, {
-      'id': arg,
-      'page': page,
+    final next = await AsyncValue.guard(() async {
+      final data = await ref.read(repositoryProvider).request(GqlQuery.thread, {
+        'id': arg,
+        'page': page,
+      });
+
+      return value.withChangedCommentPage(data);
     });
 
-    state = AsyncValue.data(value.withChangedCommentPage(data));
+    if (!ref.mounted) return;
+    state = next;
+
+    // After the error is reported, go back to the page that was already loaded.
+    if (next.hasError) state = AsyncValue.data(value);
   }
 
   void appendComment(Map<String, dynamic> map, int? parentCommentId) {

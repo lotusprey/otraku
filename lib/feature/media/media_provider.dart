@@ -134,9 +134,12 @@ class MediaRelationsNotifier extends AsyncNotifier<MediaConnections> {
         final role = StringExtension.tryNoScreamingSnakeCase(c['role']);
         items.add(MediaRelatedItem(c['node'], role));
 
-        if (c['voiceActors'] == null) continue;
+        if (c['voiceActorRoles'] == null) continue;
 
-        for (final va in c['voiceActors']) {
+        for (final r in c['voiceActorRoles']) {
+          final va = r['voiceActor'];
+          if (va == null) continue;
+
           final l = StringExtension.tryNoScreamingSnakeCase(va['languageV2']);
           if (l == null) continue;
 
@@ -152,7 +155,7 @@ class MediaRelationsNotifier extends AsyncNotifier<MediaConnections> {
             () => [],
           );
 
-          characterVoiceActors.add(MediaRelatedItem(va, l));
+          characterVoiceActors.add(MediaRelatedItem(va, l, r['roleNotes'] as String?));
         }
       }
 

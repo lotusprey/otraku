@@ -115,11 +115,14 @@ abstract class GqlQuery {
         edges {
           role
           node {id name {userPreferred} image {large}}
-          voiceActors(sort: RELEVANCE) {
-            id
-            name {userPreferred}
-            image {large}
-            languageV2
+          voiceActorRoles(sort: RELEVANCE) {
+            roleNotes
+            voiceActor {
+              id
+              name {userPreferred}
+              image {large}
+              languageV2
+            }
           }
         }
       }

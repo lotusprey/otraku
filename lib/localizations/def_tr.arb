@@ -333,6 +333,8 @@
     "personInfoBloodType": "Kan Grubu",
     "personInfoDeath": "Ölüm Tarihi",
     "personInfoGender": "Cinsiyet",
+    "personInfoHeight": "Boy",
+    "personInfoHeightInitial": "Başlangıçtaki Boy",
     "personInfoHomeTown": "Memleket",
     "personInfoNameAlternative": "Alternatif",
     "personInfoNameAlternativeSpoiler": "Alternatif (Spoiler)",

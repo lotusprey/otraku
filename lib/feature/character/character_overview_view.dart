@@ -56,6 +56,9 @@ class CharacterOverviewSubview extends StatelessWidget {
                 SliverTableList([
                   if (character.dateOfBirth != null) (l10n.personInfoBirth, character.dateOfBirth!),
                   if (character.age != null) (l10n.personInfoAge, character.age!),
+                  if (character.height != null) (l10n.personInfoHeight, character.height!),
+                  if (character.initialHeight != null)
+                    (l10n.personInfoHeightInitial, character.initialHeight!),
                   if (character.bloodType != null) (l10n.personInfoBloodType, character.bloodType!),
                 ], highContrast: highContrast),
                 if (character.description.isNotEmpty) ...[

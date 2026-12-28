@@ -1122,7 +1122,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get personInfoAge => 'Age';
 
   @override
-  String get personInfoBirth => 'Age';
+  String get personInfoBirth => 'Birth';
 
   @override
   String get personInfoBloodType => 'Blood Type';
@@ -1132,6 +1132,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personInfoGender => 'Gender';
+
+  @override
+  String get personInfoHeight => 'Height';
+
+  @override
+  String get personInfoHeightInitial => 'Initial Height';
 
   @override
   String get personInfoHomeTown => 'Home Town';

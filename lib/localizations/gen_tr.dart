@@ -1134,6 +1134,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get personInfoGender => 'Cinsiyet';
 
   @override
+  String get personInfoHeight => 'Boy';
+
+  @override
+  String get personInfoHeightInitial => 'Başlangıçtaki Boy';
+
+  @override
   String get personInfoHomeTown => 'Memleket';
 
   @override

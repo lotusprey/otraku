@@ -261,6 +261,7 @@ abstract class GqlQuery {
       bloodType
       gender
       age
+      height {initial {metric imperial} min {metric imperial} max {metric imperial}}
       favourites 
       isFavourite
       siteUrl
@@ -333,6 +334,7 @@ abstract class GqlQuery {
       gender
       age
       yearsActive
+      height {initial {metric imperial} min {metric imperial} max {metric imperial}}
       bloodType
       homeTown
       favourites 

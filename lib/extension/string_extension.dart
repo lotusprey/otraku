@@ -51,4 +51,16 @@ extension StringExtension on String {
     final day = map['day'];
     return '${day != null ? '$day ' : ''}${month != null ? '${DateTimeExtension.monthName(month)} ' : ''}$year';
   }
+
+  /// Formats a height or, if [min] and [max] differ, a range of heights.
+  static String? fromHeight(Map<String, dynamic>? min, [Map<String, dynamic>? max]) {
+    final metric = {?_toCentimetres(min?['metric']), ?_toCentimetres(max?['metric'])};
+    if (metric.isEmpty) return null;
+
+    final imperial = {?min?['imperial'], ?max?['imperial']};
+    return '${metric.join('-')} cm${imperial.isNotEmpty ? ' (${imperial.join('-')})' : ''}';
+  }
+
+  static String? _toCentimetres(num? height) =>
+      height?.toStringAsFixed(height == height.roundToDouble() ? 0 : 1);
 }

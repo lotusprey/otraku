@@ -2064,7 +2064,7 @@ abstract class AppLocalizations {
   /// No description provided for @personInfoBirth.
   ///
   /// In en, this message translates to:
-  /// **'Age'**
+  /// **'Birth'**
   String get personInfoBirth;
 
   /// No description provided for @personInfoBloodType.
@@ -2084,6 +2084,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gender'**
   String get personInfoGender;
+
+  /// No description provided for @personInfoHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get personInfoHeight;
+
+  /// No description provided for @personInfoHeightInitial.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial Height'**
+  String get personInfoHeightInitial;
 
   /// No description provided for @personInfoHomeTown.
   ///

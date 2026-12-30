@@ -3,17 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ionicons_plus/ionicons_plus.dart';
 import 'package:otraku/extension/scroll_controller_extension.dart';
-import 'package:otraku/feature/activity/activities_model.dart';
-import 'package:otraku/feature/activity/activities_provider.dart';
-import 'package:otraku/feature/activity/activities_view.dart';
-import 'package:otraku/feature/activity/activity_filter_sheet.dart';
+import 'package:otraku/feature/activity_page/model.dart';
+import 'package:otraku/feature/activity_page/provider.dart';
+import 'package:otraku/feature/activity_page/view.dart';
+import 'package:otraku/feature/activity_page/filter/view.dart';
 import 'package:otraku/feature/comment/comment_model.dart';
 import 'package:otraku/feature/comment/comment_tile.dart';
 import 'package:otraku/feature/comment/user_comments_provider.dart';
 import 'package:otraku/feature/composition/model.dart';
 import 'package:otraku/feature/composition/view.dart';
-import 'package:otraku/feature/forum/thread_item_list.dart';
-import 'package:otraku/feature/forum/user_threads_provider.dart';
+import 'package:otraku/feature/thread_page/provider.dart';
+import 'package:otraku/feature/thread_page/widgets/item_list.dart';
 import 'package:otraku/feature/social/model.dart';
 import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
@@ -42,7 +42,7 @@ class _SocialViewState extends ConsumerState<SocialView> with SingleTickerProvid
     loadMore: () => ref.read(activitiesProvider(_activitiesTag).notifier).fetch(),
   );
   late final _threadsScrollCtrl = PagedController(
-    loadMore: () => ref.read(userThreadsProvider(widget.id).notifier).fetch(),
+    loadMore: () => ref.read(userThreadPageProvider(widget.id).notifier).fetch(),
   );
   late final _commentsScrollCtrl = PagedController(
     loadMore: () => ref.read(userCommentsProvider(widget.id).notifier).fetch(),
@@ -78,7 +78,7 @@ class _SocialViewState extends ConsumerState<SocialView> with SingleTickerProvid
 
     final count = switch (tab) {
       .activities => 0,
-      .threads => ref.watch(userThreadsProvider(widget.id).select((s) => s.value?.total ?? 0)),
+      .threads => ref.watch(userThreadPageProvider(widget.id).select((s) => s.value?.total ?? 0)),
       .comments => ref.watch(userCommentsProvider(widget.id).select((s) => s.value?.total ?? 0)),
     };
 
@@ -170,8 +170,8 @@ class _ThreadsSubviewState extends ConsumerState<_ThreadsSubview>
 
     return PagedView(
       scrollCtrl: widget.scrollCtrl,
-      onRefresh: (invalidate) => invalidate(userThreadsProvider(widget.userId)),
-      provider: userThreadsProvider(widget.userId),
+      onRefresh: (invalidate) => invalidate(userThreadPageProvider(widget.userId)),
+      provider: userThreadPageProvider(widget.userId),
       onData: (data) => ThreadItemList(data.items, options.highContrast, options.analogClock),
     );
   }

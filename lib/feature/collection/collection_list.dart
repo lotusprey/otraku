@@ -9,7 +9,7 @@ import 'package:otraku/util/theming.dart';
 import 'package:otraku/extension/snack_bar_extension.dart';
 import 'package:otraku/util/debounce.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
-import 'package:otraku/feature/edit/edit_view.dart';
+import 'package:otraku/feature/edit/view.dart';
 import 'package:otraku/widget/cached_image.dart';
 import 'package:otraku/widget/dialogs.dart';
 import 'package:otraku/widget/input/note_label.dart';

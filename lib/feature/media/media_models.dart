@@ -8,7 +8,7 @@ import 'package:otraku/feature/persistence/model.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/markdown.dart';
 import 'package:otraku/util/paged.dart';
-import 'package:otraku/feature/edit/edit_model.dart';
+import 'package:otraku/feature/edit/model.dart';
 import 'package:otraku/feature/tag/model.dart';
 import 'package:otraku/util/tile_modelable.dart';
 

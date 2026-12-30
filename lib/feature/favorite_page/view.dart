@@ -8,7 +8,7 @@ import 'package:otraku/extension/build_context_extension.dart';
 import 'package:otraku/extension/card_extension.dart';
 import 'package:otraku/extension/scroll_controller_extension.dart';
 import 'package:otraku/extension/snack_bar_extension.dart';
-import 'package:otraku/feature/edit/edit_view.dart';
+import 'package:otraku/feature/edit/view.dart';
 import 'package:otraku/feature/favorite_page/model.dart';
 import 'package:otraku/feature/favorite_page/provider.dart';
 import 'package:otraku/feature/persistence/provider.dart';

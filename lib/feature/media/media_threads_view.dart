@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:otraku/feature/forum/thread_item_list.dart';
+import 'package:otraku/feature/thread_page/widgets/item_list.dart';
 import 'package:otraku/feature/media/media_provider.dart';
 import 'package:otraku/widget/paged_view.dart';
 

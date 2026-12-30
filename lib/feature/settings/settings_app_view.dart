@@ -6,9 +6,9 @@ import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/theming.dart';
 import 'package:otraku/widget/input/stateful_tiles.dart';
-import 'package:otraku/feature/discover/discover_model.dart';
+import 'package:otraku/feature/discover_page/model.dart';
 import 'package:otraku/widget/input/chip_selector.dart';
-import 'package:otraku/feature/home/home_model.dart';
+import 'package:otraku/feature/home/model.dart';
 import 'package:otraku/feature/settings/theme_preview.dart';
 
 class SettingsAppSubview extends ConsumerWidget {

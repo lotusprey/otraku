@@ -5,7 +5,7 @@ import 'package:otraku/extension/scroll_controller_extension.dart';
 import 'package:otraku/feature/follow_page/widgets/follow_request_list.dart';
 import 'package:otraku/feature/follow_page/model.dart';
 import 'package:otraku/feature/follow_page/provider.dart';
-import 'package:otraku/feature/user/user_item_grid.dart';
+import 'package:otraku/feature/user_page/widgets/item_grid.dart';
 import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/paged_controller.dart';

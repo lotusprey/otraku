@@ -1,4 +1,4 @@
-import 'package:otraku/feature/user/user_item_model.dart';
+import 'package:otraku/feature/user_page/model.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/paged.dart';
 

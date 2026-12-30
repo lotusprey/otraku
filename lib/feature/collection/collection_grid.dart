@@ -3,7 +3,7 @@ import 'package:ionicons_plus/ionicons_plus.dart';
 import 'package:otraku/extension/build_context_extension.dart';
 import 'package:otraku/extension/card_extension.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
-import 'package:otraku/feature/edit/edit_view.dart';
+import 'package:otraku/feature/edit/view.dart';
 import 'package:otraku/feature/media/media_route_tile.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/theming.dart';

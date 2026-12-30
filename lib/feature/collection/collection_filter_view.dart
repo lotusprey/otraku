@@ -5,7 +5,7 @@ import 'package:otraku/feature/collection/collection_models.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/widget/dialogs.dart';
 import 'package:otraku/widget/input/chip_selector.dart';
-import 'package:otraku/feature/tag/widgets/tag_picker.dart';
+import 'package:otraku/feature/tag/widgets/picket.dart';
 import 'package:otraku/widget/input/year_range_picker.dart';
 import 'package:otraku/feature/media/media_models.dart';
 import 'package:otraku/feature/persistence/provider.dart';

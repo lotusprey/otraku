@@ -17,7 +17,7 @@ import 'package:otraku/feature/notification_page/model.dart';
 import 'package:otraku/feature/notification_page/provider.dart';
 import 'package:otraku/util/background_worker.dart';
 import 'package:otraku/util/paged_controller.dart';
-import 'package:otraku/feature/edit/edit_view.dart';
+import 'package:otraku/feature/edit/view.dart';
 import 'package:otraku/util/theming.dart';
 import 'package:otraku/widget/input/pill_selector.dart';
 import 'package:otraku/widget/layout/adaptive_scaffold.dart';

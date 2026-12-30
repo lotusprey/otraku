@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:otraku/extension/scroll_controller_extension.dart';
-import 'package:otraku/feature/activity/activities_model.dart';
-import 'package:otraku/feature/activity/activities_provider.dart';
+import 'package:otraku/feature/activity_page/model.dart';
+import 'package:otraku/feature/activity_page/provider.dart';
 import 'package:otraku/feature/media/media_activities_view.dart';
 import 'package:otraku/feature/media/media_floating_actions.dart';
 import 'package:otraku/feature/media/media_characters_view.dart';

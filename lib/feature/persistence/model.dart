@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:otraku/extension/enum_extension.dart';
-import 'package:otraku/feature/activity/activities_filter_model.dart';
+import 'package:otraku/feature/activity_page/filter/model.dart';
 import 'package:otraku/feature/calendar/filter/model.dart';
 import 'package:otraku/feature/collection/collection_filter_model.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
 import 'package:otraku/feature/comment/filter/model.dart';
-import 'package:otraku/feature/discover/discover_filter_model.dart';
-import 'package:otraku/feature/discover/discover_model.dart';
-import 'package:otraku/feature/home/home_model.dart';
+import 'package:otraku/feature/discover_page/filter/model.dart';
+import 'package:otraku/feature/discover_page/model.dart';
+import 'package:otraku/feature/home/model.dart';
 import 'package:otraku/util/theming.dart';
 
-const appVersion = '1.13.1';
+const appVersion = '1.14.2';
 
 class Persistence {
   const Persistence({

@@ -136,14 +136,17 @@ class MediaRelatedItem implements TileModelable {
     this.roleNote,
   });
 
-  factory MediaRelatedItem(Map<String, dynamic> map, String? role, [String? roleNote]) =>
-      MediaRelatedItem._(
-        id: map['id'],
-        name: map['name']['userPreferred'],
-        imageUrl: map['image']['large'],
-        role: role,
-        roleNote: (roleNote?.trim().isEmpty ?? true) ? null : roleNote!.trim(),
-      );
+  factory MediaRelatedItem(Map<String, dynamic> map, String? role, String? roleNote) {
+    final trimmedRoleNote = roleNote?.trim();
+
+    return MediaRelatedItem._(
+      id: map['id'],
+      name: map['name']['userPreferred'],
+      imageUrl: map['image']['large'],
+      role: role,
+      roleNote: (trimmedRoleNote?.isEmpty ?? true) ? null : trimmedRoleNote,
+    );
+  }
 
   final int id;
   final String name;
@@ -158,7 +161,11 @@ class MediaRelatedItem implements TileModelable {
   String get tileTitle => name;
 
   @override
-  String? get tileSubtitle => roleNote == null ? role : '($roleNote)\n${role ?? ''}';
+  String? get tileSubtitle => switch ((role, roleNote)) {
+    (final String role, final String roleNote) => '$role $roleNote',
+    (final String role, null) => role,
+    _ => null,
+  };
 
   @override
   String get tileImageUrl => imageUrl;

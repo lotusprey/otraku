@@ -132,7 +132,7 @@ class MediaRelationsNotifier extends AsyncNotifier<MediaConnections> {
       final items = <MediaRelatedItem>[];
       for (final c in map['edges']) {
         final role = StringExtension.tryNoScreamingSnakeCase(c['role']);
-        items.add(MediaRelatedItem(c['node'], role));
+        items.add(MediaRelatedItem(c['node'], role, null));
 
         if (c['voiceActorRoles'] == null) continue;
 
@@ -155,7 +155,7 @@ class MediaRelationsNotifier extends AsyncNotifier<MediaConnections> {
             () => [],
           );
 
-          characterVoiceActors.add(MediaRelatedItem(va, l, r['roleNotes'] as String?));
+          characterVoiceActors.add(MediaRelatedItem(va, l, r['roleNotes']));
         }
       }
 
@@ -172,7 +172,7 @@ class MediaRelationsNotifier extends AsyncNotifier<MediaConnections> {
       final map = data['staff'];
       final items = <MediaRelatedItem>[];
       for (final s in map['edges']) {
-        items.add(MediaRelatedItem(s['node'], s['role']));
+        items.add(MediaRelatedItem(s['node'], s['role'], null));
       }
 
       staff = staff.withNext(items, map['pageInfo']['hasNextPage'] ?? false);

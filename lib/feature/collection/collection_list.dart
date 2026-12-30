@@ -9,7 +9,7 @@ import 'package:otraku/util/theming.dart';
 import 'package:otraku/extension/snack_bar_extension.dart';
 import 'package:otraku/util/debounce.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
-import 'package:otraku/feature/edit/edit_view.dart';
+import 'package:otraku/feature/edit/view.dart';
 import 'package:otraku/widget/cached_image.dart';
 import 'package:otraku/widget/dialogs.dart';
 import 'package:otraku/widget/input/note_label.dart';
@@ -153,30 +153,35 @@ class __TileContentState extends State<_TileContent> {
       children: [
         Flexible(child: Text(widget.item.titles[0], overflow: .ellipsis, maxLines: 2)),
         TextRail(textRailItems, maxLines: 2),
-        Padding(
-          padding: const .symmetric(vertical: 3),
-          child: SizedBox(
-            height: 3,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: Theming.borderRadiusSmall,
-                gradient: LinearGradient(
-                  colors: [
-                    colorScheme.onSurfaceVariant,
-                    colorScheme.onSurfaceVariant,
-                    colorScheme.surfaceContainerHighest,
-                    colorScheme.surfaceContainerHighest,
-                  ],
-                  stops: [0.0, progressPercent, progressPercent, 1.0],
+        Row(
+          children: [
+            Expanded(
+              child: SizedBox(
+                height: 3,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: Theming.borderRadiusSmall,
+                    gradient: LinearGradient(
+                      colors: [
+                        colorScheme.onSurfaceVariant,
+                        colorScheme.onSurfaceVariant,
+                        colorScheme.surfaceContainerHighest,
+                        colorScheme.surfaceContainerHighest,
+                      ],
+                      stops: [0.0, progressPercent, progressPercent, 1.0],
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
+            const SizedBox(width: 5),
+            _buildProgressButton(context, l10n),
+          ],
         ),
         Row(
           mainAxisAlignment: .spaceBetween,
           children: [
-            ScoreLabel(item.score, widget.scoreFormat),
+            if (item.score > 0) ScoreLabel(item.score, widget.scoreFormat) else const SizedBox(),
             if (item.repeat > 0)
               Tooltip(
                 message: l10n.entryRepeats,
@@ -192,7 +197,6 @@ class __TileContentState extends State<_TileContent> {
             else
               const SizedBox(),
             NotesLabel(item.notes),
-            _buildProgressButton(context, l10n),
           ],
         ),
       ],

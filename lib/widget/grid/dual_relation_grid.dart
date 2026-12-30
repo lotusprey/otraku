@@ -112,6 +112,7 @@ class _Tile extends StatelessWidget {
                     secondaryItem!.tileSubtitle!,
                     style: TextTheme.of(context).labelSmall,
                     overflow: .ellipsis,
+                    textAlign: .end,
                     maxLines: 1,
                   ),
               ],

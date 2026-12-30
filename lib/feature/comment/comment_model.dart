@@ -88,12 +88,12 @@ class Comment {
   }
 
   bool append(Map<String, dynamic> map, int parentCommentId) {
-    for (final comment in childComments) {
-      if (comment.id == parentCommentId) {
-        comment.childComments.add(Comment(map));
-        return true;
-      }
+    if (id == parentCommentId) {
+      childComments.add(Comment(map));
+      return true;
+    }
 
+    for (final comment in childComments) {
       if (comment.append(map, parentCommentId)) {
         return true;
       }

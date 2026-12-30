@@ -9,7 +9,7 @@ import 'package:otraku/feature/studio/studio_floating_actions.dart';
 import 'package:otraku/feature/studio/studio_header.dart';
 import 'package:otraku/feature/studio/studio_model.dart';
 import 'package:otraku/feature/studio/studio_provider.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/paged_controller.dart';
 import 'package:otraku/util/theming.dart';

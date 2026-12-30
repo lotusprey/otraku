@@ -5,13 +5,13 @@ import 'dart:ui';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:otraku/feature/viewer/persistence_model.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
-import 'package:otraku/feature/viewer/repository_provider.dart';
+import 'package:otraku/feature/persistence/model.dart';
+import 'package:otraku/feature/persistence/provider.dart';
+import 'package:otraku/feature/repository/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/localizations/gen_en.dart';
 import 'package:otraku/util/routes.dart';
-import 'package:otraku/feature/notification/notifications_model.dart';
+import 'package:otraku/feature/notification_page/model.dart';
 import 'package:otraku/util/graphql.dart';
 import 'package:workmanager/workmanager.dart';
 
@@ -133,6 +133,13 @@ void _fetch() => Workmanager().executeTask((_, inputData) async {
         l10n,
         notification,
         'New Follow',
+        Routes.user((notification as FollowNotification).userId),
+      ),
+      .followRequest => _show(l10n, notification, 'New Follow Request', Routes.notifications),
+      .followRequestAccepted => _show(
+        l10n,
+        notification,
+        'Follow Request Accepted',
         Routes.user((notification as FollowNotification).userId),
       ),
       .activityMention => _show(

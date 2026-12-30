@@ -63,6 +63,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get actionApply => 'Uygula';
 
   @override
+  String get actionApprove => 'Onayla';
+
+  @override
   String get actionCancel => 'İptal';
 
   @override
@@ -79,6 +82,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get actionCopyLink => 'Bağlantıyı Kopyala';
+
+  @override
+  String get actionDecline => 'Reddet';
 
   @override
   String get actionDownload => 'İndir';
@@ -151,6 +157,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get comments => 'Yorumlar';
+
+  @override
+  String get commentsSortNewest => 'En Yeni';
+
+  @override
+  String get commentsSortOldest => 'En Eski';
 
   @override
   String get compositionsAdd => 'Oluştur';
@@ -596,6 +608,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get followingYou => 'Takipçi';
 
   @override
+  String get followRequest => 'Takip İsteği Gönder';
+
+  @override
+  String get followRequestCancelQuestion => 'Takip isteği geri çekilsin mi?';
+
+  @override
+  String get followRequestNote => 'Not (isteğe bağlı)';
+
+  @override
+  String get followRequested => 'İstek Gönderildi';
+
+  @override
+  String get followRequests => 'İstekler';
+
+  @override
+  String get follows => 'Takipler';
+
+  @override
   String get forum => 'Forum';
 
   @override
@@ -984,6 +1014,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get mutuals => 'Karşılıklı';
+
+  @override
   String get noEntries => 'Girdi yok';
 
   @override
@@ -1030,6 +1063,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notificationsTypeActivityRepliesSubscribed => 'Abone olunan etkinlik yanıtları';
+
+  @override
+  String get notificationsTypeFollowRequests => 'Takip istekleri';
+
+  @override
+  String get notificationsTypeFollowRequestsAccepted => 'Kabul edilen takip istekleri';
 
   @override
   String get notificationsTypeFollows => 'Takip edilenler';
@@ -1099,6 +1138,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get personInfoGender => 'Cinsiyet';
+
+  @override
+  String get personInfoHeight => 'Boy';
+
+  @override
+  String get personInfoHeightInitial => 'Başlangıçtaki Boy';
 
   @override
   String get personInfoHomeTown => 'Memleket';
@@ -1428,6 +1473,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsMediaAdult => '18+ İçerik';
 
   @override
+  String get settingsMediaAdultActivities => '18+ Etkinlikler';
+
+  @override
+  String get settingsMediaAdultInQuickSearch => 'Hızlı Aramada 18+ İçerik';
+
+  @override
+  String get settingsMediaAdultInSearch => 'Aramada 18+ İçerik';
+
+  @override
   String get settingsMediaAiringAnimeNotifications => 'Yayınlanan Anime Bildirimleri';
 
   @override
@@ -1598,6 +1652,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get threads => 'Başlıklar';
+
+  @override
+  String get userLocked => 'Bu profili yalnızca onaylanan takipçiler görebilir';
 
   @override
   String get users => 'Kullanıcılar';

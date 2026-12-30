@@ -71,7 +71,7 @@ class SettingsContentSubview extends StatelessWidget {
                               0 => l10n.settingsMediaActivityMergeTimeNever,
                               < 60 => l10n.settingsMediaActivityMergeTimeMinutes(mins),
                               < 1440 => l10n.settingsMediaActivityMergeTimeHours(mins ~/ 60),
-                              < 10080 => l10n.settingsMediaActivityMergeTimeHours(mins ~/ 1440),
+                              < 10080 => l10n.settingsMediaActivityMergeTimeDays(mins ~/ 1440),
                               < 29160 => l10n.settingsMediaActivityMergeTimeWeeks(mins ~/ 10080),
                               _ => l10n.settingsMediaActivityMergeTimeAlways,
                             },
@@ -85,15 +85,11 @@ class SettingsContentSubview extends StatelessWidget {
               ),
             ),
             StatefulSwitchListTile(
-              title: Text(l10n.settingsMediaAdult),
-              value: settings.displayAdultContent,
-              onChanged: (val) => settings.displayAdultContent = val,
-            ),
-            StatefulSwitchListTile(
               title: Text(l10n.settingsMediaAiringAnimeNotifications),
               value: settings.airingNotifications,
               onChanged: (val) => settings.airingNotifications = val,
             ),
+            _AdultContentTiles(settings),
           ],
         ),
         ExpansionTile(
@@ -126,16 +122,23 @@ class SettingsContentSubview extends StatelessWidget {
               onChanged: (val) => settings.splitCompletedAnime = val!,
             ),
             ListTile(
-              title: Text(l10n.settingsListsCustomListsAnime(settings.animeCustomLists.length)),
+              title: Text(
+                l10n.settingsListsCustomListsAnime(settings.animeCustomLists.names.length),
+              ),
               leading: const Icon(Ionicons.film_outline),
               onTap: () => showSheet(
                 context,
                 SimpleSheet(
                   initialHeight: sheetInitialHeight,
                   builder: (context, scrollCtrl) => _ListManagement(
-                    title: l10n.settingsListsCustomListsAnime(settings.animeCustomLists.length),
+                    title: l10n.settingsListsCustomListsAnime(
+                      settings.animeCustomLists.names.length,
+                    ),
                     label: l10n.settingsListsCustomListsAnime(1),
-                    items: settings.animeCustomLists,
+                    items: () => settings.animeCustomLists.names,
+                    onAdded: settings.animeCustomLists.add,
+                    onRenamed: settings.animeCustomLists.rename,
+                    onRemoved: settings.animeCustomLists.remove,
                     scrollCtrl: scrollCtrl,
                   ),
                 ),
@@ -147,16 +150,23 @@ class SettingsContentSubview extends StatelessWidget {
               onChanged: (val) => settings.splitCompletedManga = val!,
             ),
             ListTile(
-              title: Text(l10n.settingsListsCustomListsManga(settings.mangaCustomLists.length)),
+              title: Text(
+                l10n.settingsListsCustomListsManga(settings.mangaCustomLists.names.length),
+              ),
               leading: const Icon(Ionicons.book_outline),
               onTap: () => showSheet(
                 context,
                 SimpleSheet(
                   initialHeight: sheetInitialHeight,
                   builder: (context, scrollCtrl) => _ListManagement(
-                    title: l10n.settingsListsCustomListsManga(settings.mangaCustomLists.length),
+                    title: l10n.settingsListsCustomListsManga(
+                      settings.mangaCustomLists.names.length,
+                    ),
                     label: l10n.settingsListsCustomListsManga(1),
-                    items: settings.mangaCustomLists,
+                    items: () => settings.mangaCustomLists.names,
+                    onAdded: settings.mangaCustomLists.add,
+                    onRenamed: settings.mangaCustomLists.rename,
+                    onRemoved: settings.mangaCustomLists.remove,
                     scrollCtrl: scrollCtrl,
                   ),
                 ),
@@ -181,7 +191,13 @@ class SettingsContentSubview extends StatelessWidget {
                       settings.advancedScoreSections.length,
                     ),
                     label: l10n.settingsListsScoringAdvancedSections(1),
-                    items: settings.advancedScoreSections,
+                    items: () => settings.advancedScoreSections,
+                    onAdded: settings.advancedScoreSections.add,
+                    onRenamed: (name, newName) {
+                      final sections = settings.advancedScoreSections;
+                      sections[sections.indexOf(name)] = newName;
+                    },
+                    onRemoved: settings.advancedScoreSections.remove,
                     scrollCtrl: scrollCtrl,
                   ),
                 ),
@@ -213,17 +229,67 @@ class SettingsContentSubview extends StatelessWidget {
   }
 }
 
+class _AdultContentTiles extends StatefulWidget {
+  const _AdultContentTiles(this.settings);
+
+  final Settings settings;
+
+  @override
+  State<_AdultContentTiles> createState() => _AdultContentTilesState();
+}
+
+class _AdultContentTilesState extends State<_AdultContentTiles> {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final settings = widget.settings;
+    final enabled = settings.displayAdultContent;
+
+    return Column(
+      mainAxisSize: .min,
+      children: [
+        StatefulSwitchListTile(
+          title: Text(l10n.settingsMediaAdult),
+          value: settings.displayAdultContent,
+          onChanged: (val) => setState(() => settings.displayAdultContent = val),
+        ),
+        StatefulSwitchListTile(
+          title: Text(l10n.settingsMediaAdultInSearch),
+          value: settings.includeAdultContentInSearch,
+          onChanged: enabled ? (val) => settings.includeAdultContentInSearch = val : null,
+        ),
+        StatefulSwitchListTile(
+          title: Text(l10n.settingsMediaAdultInQuickSearch),
+          value: settings.includeAdultContentInQuickSearch,
+          onChanged: enabled ? (val) => settings.includeAdultContentInQuickSearch = val : null,
+        ),
+        StatefulSwitchListTile(
+          title: Text(l10n.settingsMediaAdultActivities),
+          value: settings.displayAdultActivities,
+          onChanged: enabled ? (val) => settings.displayAdultActivities = val : null,
+        ),
+      ],
+    );
+  }
+}
+
 class _ListManagement extends StatefulWidget {
   const _ListManagement({
     required this.title,
     required this.label,
     required this.items,
+    required this.onAdded,
+    required this.onRenamed,
+    required this.onRemoved,
     required this.scrollCtrl,
   });
 
   final String title;
   final String label;
-  final List<String> items;
+  final List<String> Function() items;
+  final void Function(String name) onAdded;
+  final void Function(String name, String newName) onRenamed;
+  final void Function(String name) onRemoved;
   final ScrollController scrollCtrl;
 
   @override
@@ -234,7 +300,7 @@ class _ListManagementState extends State<_ListManagement> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final items = widget.items;
+    final items = widget.items();
 
     return Column(
       mainAxisSize: .min,
@@ -263,7 +329,7 @@ class _ListManagementState extends State<_ListManagement> {
                   );
 
                   if (newItem != null) {
-                    setState(() => items.add(newItem));
+                    setState(() => widget.onAdded(newItem));
                   }
                 },
               ),
@@ -283,7 +349,7 @@ class _ListManagementState extends State<_ListManagement> {
                 IconButton(
                   tooltip: l10n.actionRemove,
                   icon: const Icon(Icons.delete_rounded),
-                  onPressed: () => setState(() => items.removeAt(i)),
+                  onPressed: () => setState(() => widget.onRemoved(items[i])),
                 ),
                 IconButton(
                   tooltip: l10n.actionRename,
@@ -300,7 +366,7 @@ class _ListManagementState extends State<_ListManagement> {
                     );
 
                     if (renamedItem != null) {
-                      setState(() => items[i] = renamedItem);
+                      setState(() => widget.onRenamed(items[i], renamedItem));
                     }
                   },
                 ),

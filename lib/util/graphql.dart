@@ -66,7 +66,7 @@ abstract class GqlQuery {
       duration
       season
       seasonYear
-      averageScore
+      weightedScore
       meanScore
       popularity
       studios {edges {isMain node {id name}}}
@@ -115,11 +115,14 @@ abstract class GqlQuery {
         edges {
           role
           node {id name {userPreferred} image {large}}
-          voiceActors(sort: RELEVANCE) {
-            id
-            name {userPreferred}
-            image {large}
-            languageV2
+          voiceActorRoles(sort: RELEVANCE) {
+            roleNotes
+            voiceActor {
+              id
+              name {userPreferred}
+              image {large}
+              languageV2
+            }
           }
         }
       }
@@ -231,7 +234,7 @@ abstract class GqlQuery {
           coverImage {extraLarge large medium}
           format
           status(version: 2)
-          averageScore
+          weightedScore
           popularity
           startDate {year}
           isAdult
@@ -261,6 +264,7 @@ abstract class GqlQuery {
       bloodType
       gender
       age
+      height {initial {metric imperial} min {metric imperial} max {metric imperial}}
       favourites 
       isFavourite
       siteUrl
@@ -333,6 +337,7 @@ abstract class GqlQuery {
       gender
       age
       yearsActive
+      height {initial {metric imperial} min {metric imperial} max {metric imperial}}
       bloodType
       homeTown
       favourites 
@@ -364,7 +369,7 @@ abstract class GqlQuery {
             coverImage {extraLarge large medium}
             format
             status(version: 2)
-            averageScore
+            weightedScore
             mediaListEntry {status}
             startDate {year month day}
           }
@@ -428,7 +433,10 @@ abstract class GqlQuery {
           bannerImage
           isFollowing
           isFollower
+          isFollowRequested
           isBlocked
+          isLocked
+          privacy
           siteUrl
           donatorTier
           donatorBadge
@@ -530,39 +538,27 @@ abstract class GqlQuery {
     fragment studio on StudioConnection {pageInfo {hasNextPage total} nodes {id name}}
   ''';
 
-  static const social =
-      r'''
-    query Friends($userId: Int!, $page: Int = 1, $withFollowing: Boolean = false, $withFollowers: Boolean = false,
-        $withThreads: Boolean = false, $withComments: Boolean = false) {
+  static const follows = r'''
+    query Follows($userId: Int!, $page: Int = 1, $withFollowing: Boolean = false, $withMutuals: Boolean = false,
+        $withFollowers: Boolean = false, $withRequests: Boolean = false) {
       following: Page(page: $page) @include(if: $withFollowing) {
         pageInfo {hasNextPage total}
         following(userId: $userId, sort: USERNAME) {id name avatar {large}}
+      }
+      mutuals: Page(page: $page) @include(if: $withMutuals) {
+        pageInfo {hasNextPage total}
+        mutualFollowers(userId: $userId, sort: USERNAME) {id name avatar {large}}
       }
       followers: Page(page: $page) @include(if: $withFollowers) {
         pageInfo {hasNextPage total}
         followers(userId: $userId, sort: USERNAME) {id name avatar {large}}
       }
-      threads: Page(page: $page) @include(if: $withThreads) {
+      requests: Page(page: $page, perPage: 50) @include(if: $withRequests) {
         pageInfo {hasNextPage total}
-        threads(userId: $userId, sort: ID_DESC) {...thread}
-      }
-      comments: Page(page: $page) @include(if: $withComments) {
-        pageInfo {hasNextPage total}
-        threadComments(userId: $userId, sort: ID_DESC) {
-          id
-          comment
-          likeCount
-          isLiked
-          isLocked
-          createdAt
-          siteUrl
-          user {id name avatar {large}}
-          thread {id title}
-        }
+        followRequests {id name avatar {large} followRequestNote}
       }
     }
-  '''
-      '${_GqlFragment.thread}';
+  ''';
 
   static const activity =
       r'''
@@ -635,7 +631,7 @@ abstract class GqlQuery {
     query Forum($page: Int = 1, $search: String, $categoryId: Int, $mediaId: Int,
         $subscribed: Boolean, $userId: Int, $replyUserId: Int, $sort: [ThreadSort]) {
       Page(page: $page) {
-        pageInfo {hasNextPage}
+        pageInfo {hasNextPage total}
         threads(search: $search, categoryId: $categoryId, mediaCategoryId: $mediaId,
             subscribed: $subscribed, userId: $userId, replyUserId: $replyUserId, sort: $sort) {
           ...thread
@@ -646,7 +642,7 @@ abstract class GqlQuery {
       '${_GqlFragment.thread}';
 
   static const thread = r'''
-    query Thread($id: Int, $withInfo: Boolean = false, $page: Int = 1) {
+    query Thread($id: Int, $withInfo: Boolean = false, $page: Int = 1, $sort: [ThreadCommentSort] = [CREATED_AT]) {
       Thread(id: $id) @include(if: $withInfo) {
         id
         title
@@ -666,7 +662,7 @@ abstract class GqlQuery {
       }
       Page(page: $page, perPage: 15) {
         pageInfo {currentPage lastPage}
-        threadComments(threadId: $id) {
+        threadComments(threadId: $id, sort: $sort) {
           id
           comment
           likeCount
@@ -699,6 +695,25 @@ abstract class GqlQuery {
     }
   ''';
 
+  static const commentPage = r'''
+    query Comments($userId: Int, $page: Int = 1) {
+      Page(page: $page) {
+        pageInfo {hasNextPage total}
+        threadComments(userId: $userId, sort: ID_DESC) {
+          id
+          comment
+          likeCount
+          isLiked
+          isLocked
+          createdAt
+          siteUrl
+          user {id name avatar {large}}
+          thread {id title}
+        }
+      }
+    }
+  ''';
+
   static const notifications = r'''
     query Notifications($page: Int = 1, $filter: [NotificationType],
         $withCount: Boolean = false, $resetCount: Boolean = false) {
@@ -707,6 +722,20 @@ abstract class GqlQuery {
         pageInfo {hasNextPage}
         notifications(type_in: $filter, resetNotificationCount: $resetCount) {
           ... on FollowingNotification {
+            id
+            type
+            user {id name avatar {large}}
+            createdAt
+          }
+          ... on FollowRequestNotification {
+            id
+            type
+            pending
+            note
+            user {id name avatar {large}}
+            createdAt
+          }
+          ... on FollowRequestAcceptedNotification {
             id
             type
             user {id name avatar {large}}
@@ -889,19 +918,32 @@ abstract class GqlMutation {
   ''';
 
   static const removeEntry = r'''
-    mutation RemoveEntry($entryId: Int) {DeleteMediaListEntry(id: $entryId) {deleted}}
+    mutation RemoveEntry($entryId: Int) {
+      DeleteMediaListEntry(id: $entryId) {deleted}
+    }
+  ''';
+
+  static const deleteCustomList = r'''
+    mutation DeleteCustomList($name: String, $type: MediaType) {
+      DeleteCustomList(customList: $name, type: $type) {deleted}
+    }
   ''';
 
   static const updateSettings =
       r'''
     mutation UpdateSettings($titleLanguage: UserTitleLanguage, $staffNameLanguage: UserStaffNameLanguage, 
         $activityMergeTime: Int, $displayAdultContent: Boolean, $airingNotifications: Boolean, 
+        $includeAdultContentInSearch: Boolean, $includeAdultContentInQuickSearch: Boolean,
+        $displayAdultActivities: Boolean,
         $scoreFormat: ScoreFormat, $rowOrder: String, $notificationOptions: [NotificationOptionInput], 
         $splitCompletedAnime: Boolean, $splitCompletedManga: Boolean, $restrictMessagesToFollowing: Boolean,
         $advancedScoringEnabled: Boolean, $advancedScoring: [String], $disabledListActivity: [ListActivityOptionInput],
         $animeCustomLists: [String], $mangaCustomLists: [String]) {
       UpdateUser(titleLanguage: $titleLanguage, staffNameLanguage: $staffNameLanguage,
           activityMergeTime: $activityMergeTime, displayAdultContent: $displayAdultContent, 
+          includeAdultContentInSearch: $includeAdultContentInSearch,
+          includeAdultContentInQuickSearch: $includeAdultContentInQuickSearch,
+          displayAdultActivities: $displayAdultActivities,
           airingNotifications: $airingNotifications, restrictMessagesToFollowing: $restrictMessagesToFollowing,
           scoreFormat: $scoreFormat, rowOrder: $rowOrder, notificationOptions: $notificationOptions,
           disabledListActivity: $disabledListActivity,
@@ -937,8 +979,29 @@ abstract class GqlMutation {
     }
   ''';
 
-  static const toggleFollow =
-      r'''mutation ToggleFollow($userId: Int) {ToggleFollow(userId: $userId) {isFollowing}}''';
+  static const toggleFollow = r'''
+    mutation ToggleFollow($userId: Int, $note: String) {
+      ToggleFollow(userId: $userId, note: $note) {isFollowing isFollowRequested isLocked}
+    }
+  ''';
+
+  static const cancelFollowRequest = r'''
+    mutation CancelFollowRequest($userId: Int) {
+      CancelFollowRequest(userId: $userId) {isFollowing isFollowRequested isLocked}
+    }
+  ''';
+
+  static const approveFollowRequest = r'''
+    mutation ApproveFollowRequest($userId: Int) {
+      ApproveFollowRequest(userId: $userId) {id}
+    }
+  ''';
+
+  static const declineFollowRequest = r'''
+    mutation DeclineFollowRequest($userId: Int) {
+      DeclineFollowRequest(userId: $userId) {id}
+    }
+  ''';
 
   static const rateReview = r'''
     mutation RateReview($id: Int, $rating: ReviewRating) {
@@ -1075,7 +1138,7 @@ abstract class _GqlFragment {
         status
         episodes
         chapters
-        averageScore
+        weightedScore
         genres
         tags {id}
         nextAiringEpisode {episode airingAt}
@@ -1092,6 +1155,9 @@ abstract class _GqlFragment {
         staffNameLanguage
         activityMergeTime
         displayAdultContent
+        includeAdultContentInSearch
+        includeAdultContentInQuickSearch
+        displayAdultActivities
         airingNotifications
         notificationOptions {type enabled}
         restrictMessagesToFollowing

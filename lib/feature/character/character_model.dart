@@ -1,5 +1,5 @@
 import 'package:otraku/extension/string_extension.dart';
-import 'package:otraku/feature/viewer/persistence_model.dart';
+import 'package:otraku/feature/persistence/model.dart';
 import 'package:otraku/util/paged.dart';
 import 'package:otraku/util/markdown.dart';
 import 'package:otraku/feature/settings/settings_model.dart';
@@ -18,6 +18,8 @@ class Character {
     required this.dateOfBirth,
     required this.bloodType,
     required this.gender,
+    required this.height,
+    required this.initialHeight,
     required this.age,
     required this.siteUrl,
     required this.favorites,
@@ -58,12 +60,17 @@ class Character {
       dateOfBirth: StringExtension.fromFuzzyDate(map['dateOfBirth']),
       bloodType: map['bloodType'],
       gender: map['gender'],
-      age: map['age'],
+      height: StringExtension.fromHeight(map['height']?['min'], map['height']?['max']),
+      initialHeight: StringExtension.fromHeight(map['height']?['initial']),
+      age: (map['age'] as String?)?.replaceAll(_openRangePattern, ''),
       siteUrl: map['siteUrl'],
       favorites: map['favourites'] ?? 0,
       isFavorite: map['isFavourite'] ?? false,
     );
   }
+
+  /// AniList leaves a trailing dash, when an age range has no end, e.g. "11-".
+  static final _openRangePattern = RegExp(r'(?<=\d)\s*-(?!\s*\w)');
 
   final int id;
   final String preferredName;
@@ -76,6 +83,8 @@ class Character {
   final String? dateOfBirth;
   final String? bloodType;
   final String? gender;
+  final String? height;
+  final String? initialHeight;
   final String? age;
   final String? siteUrl;
   final int favorites;

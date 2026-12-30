@@ -12,7 +12,9 @@ class StatefulSwitchListTile extends StatefulWidget {
   final Widget title;
   final Widget? subtitle;
   final bool value;
-  final void Function(bool) onChanged;
+
+  /// If `null`, the widget is disabled.
+  final void Function(bool)? onChanged;
 
   @override
   State<StatefulSwitchListTile> createState() => _StatefulSwitchListTileState();
@@ -29,6 +31,8 @@ class _StatefulSwitchListTileState extends State<StatefulSwitchListTile> {
 
   @override
   Widget build(BuildContext context) {
+    final onChanged = widget.onChanged;
+
     return SwitchListTile.adaptive(
       // The active color needs to be overriden, because
       // the cupertino selected state won't pick it up otherwise.
@@ -36,10 +40,12 @@ class _StatefulSwitchListTileState extends State<StatefulSwitchListTile> {
       title: widget.title,
       subtitle: widget.subtitle,
       value: _value,
-      onChanged: (v) {
-        setState(() => _value = v);
-        widget.onChanged(v);
-      },
+      onChanged: onChanged == null
+          ? null
+          : (v) {
+              setState(() => _value = v);
+              onChanged(v);
+            },
     );
   }
 }

@@ -85,7 +85,7 @@ class Theming extends ThemeExtension<Theming> {
     fontFamily: 'Rubik',
     colorScheme: scheme,
     scaffoldBackgroundColor: scheme.surface,
-    disabledColor: scheme.surface,
+    disabledColor: scheme.onSurface.withValues(alpha: 0.38),
     unselectedWidgetColor: scheme.surface,
     highlightColor: Colors.transparent,
     cardTheme: const CardThemeData(margin: .all(0)),

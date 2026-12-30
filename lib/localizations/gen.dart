@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'gen_en.dart';
@@ -76,19 +76,13 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+      <LocalizationsDelegate<dynamic>>[delegate, ...GlobalMaterialLocalizations.delegates];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('tr')];
@@ -195,6 +189,12 @@ abstract class AppLocalizations {
   /// **'Apply'**
   String get actionApply;
 
+  /// No description provided for @actionApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get actionApprove;
+
   /// No description provided for @actionCancel.
   ///
   /// In en, this message translates to:
@@ -230,6 +230,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy Link'**
   String get actionCopyLink;
+
+  /// No description provided for @actionDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get actionDecline;
 
   /// No description provided for @actionDownload.
   ///
@@ -374,6 +380,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Comments'**
   String get comments;
+
+  /// No description provided for @commentsSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get commentsSortNewest;
+
+  /// No description provided for @commentsSortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest'**
+  String get commentsSortOldest;
 
   /// No description provided for @compositionsAdd.
   ///
@@ -1101,6 +1119,42 @@ abstract class AppLocalizations {
   /// **'Follower'**
   String get followingYou;
 
+  /// No description provided for @followRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to Follow'**
+  String get followRequest;
+
+  /// No description provided for @followRequestCancelQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw the follow request?'**
+  String get followRequestCancelQuestion;
+
+  /// No description provided for @followRequestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get followRequestNote;
+
+  /// No description provided for @followRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get followRequested;
+
+  /// No description provided for @followRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get followRequests;
+
+  /// No description provided for @follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows'**
+  String get follows;
+
   /// No description provided for @forum.
   ///
   /// In en, this message translates to:
@@ -1686,7 +1740,7 @@ abstract class AppLocalizations {
   /// No description provided for @mediaScoreAverageWeighted.
   ///
   /// In en, this message translates to:
-  /// **'Weighted Average Score\''**
+  /// **'Weighted Average Score'**
   String get mediaScoreAverageWeighted;
 
   /// No description provided for @mediaScoring3.
@@ -1791,6 +1845,12 @@ abstract class AppLocalizations {
   /// **'Maximum {number}'**
   String numberMaximum(num number);
 
+  /// No description provided for @mutuals.
+  ///
+  /// In en, this message translates to:
+  /// **'Mutuals'**
+  String get mutuals;
+
   /// No description provided for @noEntries.
   ///
   /// In en, this message translates to:
@@ -1886,6 +1946,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscribed activity replies'**
   String get notificationsTypeActivityRepliesSubscribed;
+
+  /// No description provided for @notificationsTypeFollowRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow requests'**
+  String get notificationsTypeFollowRequests;
+
+  /// No description provided for @notificationsTypeFollowRequestsAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted follow requests'**
+  String get notificationsTypeFollowRequestsAccepted;
 
   /// No description provided for @notificationsTypeFollows.
   ///
@@ -2004,7 +2076,7 @@ abstract class AppLocalizations {
   /// No description provided for @personInfoBirth.
   ///
   /// In en, this message translates to:
-  /// **'Age'**
+  /// **'Birth'**
   String get personInfoBirth;
 
   /// No description provided for @personInfoBloodType.
@@ -2024,6 +2096,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gender'**
   String get personInfoGender;
+
+  /// No description provided for @personInfoHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get personInfoHeight;
+
+  /// No description provided for @personInfoHeightInitial.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial Height'**
+  String get personInfoHeightInitial;
 
   /// No description provided for @personInfoHomeTown.
   ///
@@ -2559,6 +2643,24 @@ abstract class AppLocalizations {
   /// **'18+ Content'**
   String get settingsMediaAdult;
 
+  /// No description provided for @settingsMediaAdultActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'18+ Activities'**
+  String get settingsMediaAdultActivities;
+
+  /// No description provided for @settingsMediaAdultInQuickSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'18+ Content in Quick Search'**
+  String get settingsMediaAdultInQuickSearch;
+
+  /// No description provided for @settingsMediaAdultInSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'18+ Content in Search'**
+  String get settingsMediaAdultInSearch;
+
   /// No description provided for @settingsMediaAiringAnimeNotifications.
   ///
   /// In en, this message translates to:
@@ -2864,6 +2966,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Threads'**
   String get threads;
+
+  /// No description provided for @userLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Only approved followers can see this profile'**
+  String get userLocked;
 
   /// No description provided for @users.
   ///

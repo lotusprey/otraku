@@ -63,6 +63,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionApply => 'Apply';
 
   @override
+  String get actionApprove => 'Approve';
+
+  @override
   String get actionCancel => 'Cancel';
 
   @override
@@ -79,6 +82,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionCopyLink => 'Copy Link';
+
+  @override
+  String get actionDecline => 'Decline';
 
   @override
   String get actionDownload => 'Download';
@@ -151,6 +157,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comments => 'Comments';
+
+  @override
+  String get commentsSortNewest => 'Newest';
+
+  @override
+  String get commentsSortOldest => 'Oldest';
 
   @override
   String get compositionsAdd => 'Compose';
@@ -596,6 +608,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get followingYou => 'Follower';
 
   @override
+  String get followRequest => 'Request to Follow';
+
+  @override
+  String get followRequestCancelQuestion => 'Withdraw the follow request?';
+
+  @override
+  String get followRequestNote => 'Note (optional)';
+
+  @override
+  String get followRequested => 'Requested';
+
+  @override
+  String get followRequests => 'Requests';
+
+  @override
+  String get follows => 'Follows';
+
+  @override
   String get forum => 'Forum';
 
   @override
@@ -926,7 +956,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mediaScoreMean => 'Mean Score';
 
   @override
-  String get mediaScoreAverageWeighted => 'Weighted Average Score\'';
+  String get mediaScoreAverageWeighted => 'Weighted Average Score';
 
   @override
   String get mediaScoring3 => '3 Smileys';
@@ -984,6 +1014,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get mutuals => 'Mutuals';
+
+  @override
   String get noEntries => 'No entries';
 
   @override
@@ -1030,6 +1063,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsTypeActivityRepliesSubscribed => 'Subscribed activity replies';
+
+  @override
+  String get notificationsTypeFollowRequests => 'Follow requests';
+
+  @override
+  String get notificationsTypeFollowRequestsAccepted => 'Accepted follow requests';
 
   @override
   String get notificationsTypeFollows => 'Follows';
@@ -1089,7 +1128,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get personInfoAge => 'Age';
 
   @override
-  String get personInfoBirth => 'Age';
+  String get personInfoBirth => 'Birth';
 
   @override
   String get personInfoBloodType => 'Blood Type';
@@ -1099,6 +1138,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personInfoGender => 'Gender';
+
+  @override
+  String get personInfoHeight => 'Height';
+
+  @override
+  String get personInfoHeightInitial => 'Initial Height';
 
   @override
   String get personInfoHomeTown => 'Home Town';
@@ -1428,6 +1473,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsMediaAdult => '18+ Content';
 
   @override
+  String get settingsMediaAdultActivities => '18+ Activities';
+
+  @override
+  String get settingsMediaAdultInQuickSearch => '18+ Content in Quick Search';
+
+  @override
+  String get settingsMediaAdultInSearch => '18+ Content in Search';
+
+  @override
   String get settingsMediaAiringAnimeNotifications => 'Airing Anime Notifications';
 
   @override
@@ -1592,6 +1646,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get threads => 'Threads';
+
+  @override
+  String get userLocked => 'Only approved followers can see this profile';
 
   @override
   String get users => 'Users';

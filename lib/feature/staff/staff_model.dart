@@ -1,5 +1,5 @@
 import 'package:otraku/extension/string_extension.dart';
-import 'package:otraku/feature/viewer/persistence_model.dart';
+import 'package:otraku/feature/persistence/model.dart';
 import 'package:otraku/util/paged.dart';
 import 'package:otraku/util/markdown.dart';
 import 'package:otraku/feature/settings/settings_model.dart';
@@ -19,6 +19,8 @@ class Staff {
     required this.bloodType,
     required this.homeTown,
     required this.gender,
+    required this.height,
+    required this.initialHeight,
     required this.age,
     required this.startYear,
     required this.endYear,
@@ -63,6 +65,8 @@ class Staff {
       bloodType: map['bloodType'],
       homeTown: map['homeTown'],
       gender: map['gender'],
+      height: StringExtension.fromHeight(map['height']?['min'], map['height']?['max']),
+      initialHeight: StringExtension.fromHeight(map['height']?['initial']),
       age: map['age']?.toString(),
       startYear: yearsActive != null && yearsActive.isNotEmpty ? yearsActive[0].toString() : null,
       endYear: yearsActive != null && yearsActive.length > 1 ? yearsActive[1].toString() : null,
@@ -84,6 +88,8 @@ class Staff {
   final String? bloodType;
   final String? homeTown;
   final String? gender;
+  final String? height;
+  final String? initialHeight;
   final String? age;
   final String? startYear;
   final String? endYear;

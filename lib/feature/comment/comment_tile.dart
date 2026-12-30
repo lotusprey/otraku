@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:otraku/extension/snack_bar_extension.dart';
-import 'package:otraku/feature/composition/composition_model.dart';
-import 'package:otraku/feature/composition/composition_view.dart';
+import 'package:otraku/feature/composition/model.dart';
+import 'package:otraku/feature/composition/view.dart';
 import 'package:otraku/feature/comment/comment_model.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/routes.dart';

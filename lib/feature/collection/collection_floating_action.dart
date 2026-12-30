@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ionicons_plus/ionicons_plus.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
 import 'package:otraku/feature/collection/collection_provider.dart';
-import 'package:otraku/feature/home/home_provider.dart';
+import 'package:otraku/feature/home/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/widget/input/pill_selector.dart';
 import 'package:otraku/widget/swipe_switcher.dart';

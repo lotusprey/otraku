@@ -4,33 +4,33 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:otraku/extension/iterable_extension.dart';
-import 'package:otraku/feature/activity/activities_model.dart';
+import 'package:otraku/feature/activity_page/model.dart';
 import 'package:otraku/feature/comment/comment_view.dart';
-import 'package:otraku/feature/forum/forum_view.dart';
-import 'package:otraku/feature/thread/thread_view.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
-import 'package:otraku/feature/viewer/repository_provider.dart';
+import 'package:otraku/feature/thread_page/view.dart';
+import 'package:otraku/feature/thread/view.dart';
+import 'package:otraku/feature/persistence/provider.dart';
+import 'package:otraku/feature/repository/provider.dart';
+import 'package:otraku/feature/user/model.dart';
 import 'package:otraku/widget/layout/top_bar.dart';
 import 'package:otraku/widget/dialogs.dart';
-import 'package:otraku/feature/activity/activities_view.dart';
-import 'package:otraku/feature/activity/activity_view.dart';
-import 'package:otraku/feature/calendar/calendar_view.dart';
+import 'package:otraku/feature/activity/view.dart';
+import 'package:otraku/feature/calendar/view.dart';
 import 'package:otraku/feature/character/character_view.dart';
 import 'package:otraku/feature/collection/collection_view.dart';
-import 'package:otraku/feature/favorites/favorites_view.dart';
-import 'package:otraku/feature/home/home_model.dart';
-import 'package:otraku/feature/home/home_view.dart';
+import 'package:otraku/feature/favorite_page/view.dart';
+import 'package:otraku/feature/follow_page/view.dart';
+import 'package:otraku/feature/home/model.dart';
+import 'package:otraku/feature/home/view.dart';
 import 'package:otraku/feature/media/media_view.dart';
-import 'package:otraku/feature/notification/notifications_view.dart';
-import 'package:otraku/feature/review/review_view.dart';
-import 'package:otraku/feature/review/reviews_view.dart';
+import 'package:otraku/feature/notification_page/view.dart';
+import 'package:otraku/feature/review/view.dart';
+import 'package:otraku/feature/review_page/view.dart';
 import 'package:otraku/feature/settings/settings_view.dart';
-import 'package:otraku/feature/social/social_view.dart';
+import 'package:otraku/feature/social/view.dart';
 import 'package:otraku/feature/staff/staff_view.dart';
-import 'package:otraku/feature/statistics/statistics_view.dart';
+import 'package:otraku/feature/statistics/view.dart';
 import 'package:otraku/feature/studio/studio_view.dart';
-import 'package:otraku/feature/user/user_providers.dart';
-import 'package:otraku/feature/user/user_view.dart';
+import 'package:otraku/feature/user/view.dart';
 import 'package:otraku/widget/loaders.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -80,9 +80,9 @@ class Routes {
 
   static String mangaCollection(int id) => '/collection/manga/$id';
 
-  static String activities(int id) => '/activities/$id';
-
   static String favorites(int id) => '/favorites/$id';
+
+  static String follows(int id) => '/follows/$id';
 
   static String social(int id) => '/social/$id';
 
@@ -197,7 +197,7 @@ class Routes {
           ActivitiesTag.fromQueryParam(state.uri.queryParameters['feed'] ?? ''),
         ),
       ),
-      GoRoute(path: '/forum', builder: (context, state) => const ForumView()),
+      GoRoute(path: '/forum', builder: (context, state) => const ThreadPageView()),
       GoRoute(
         path: '/thread/:id',
         redirect: _parseIdOr404,
@@ -219,17 +219,14 @@ class Routes {
         builder: (context, state) => CollectionView(int.parse(state.pathParameters['id']!), false),
       ),
       GoRoute(
-        path: '/activities/:id',
-        redirect: _parseIdOr404,
-        builder: (context, state) {
-          final userId = int.parse(state.pathParameters['id']!);
-          return ActivitiesView(UserActivitiesTag(userId));
-        },
-      ),
-      GoRoute(
         path: '/favorites/:id',
         redirect: _parseIdOr404,
         builder: (context, state) => FavoritesView(int.parse(state.pathParameters['id']!)),
+      ),
+      GoRoute(
+        path: '/follows/:id',
+        redirect: _parseIdOr404,
+        builder: (context, state) => FollowsView(int.parse(state.pathParameters['id']!)),
       ),
       GoRoute(
         path: '/social/:id',

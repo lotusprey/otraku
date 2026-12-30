@@ -4,12 +4,12 @@ import 'package:otraku/extension/date_time_extension.dart';
 import 'package:otraku/extension/iterable_extension.dart';
 import 'package:otraku/extension/string_extension.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
-import 'package:otraku/feature/viewer/persistence_model.dart';
+import 'package:otraku/feature/persistence/model.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/markdown.dart';
 import 'package:otraku/util/paged.dart';
-import 'package:otraku/feature/edit/edit_model.dart';
-import 'package:otraku/feature/tag/tag_model.dart';
+import 'package:otraku/feature/edit/model.dart';
+import 'package:otraku/feature/tag/model.dart';
 import 'package:otraku/util/tile_modelable.dart';
 
 class Media {
@@ -133,19 +133,26 @@ class MediaRelatedItem implements TileModelable {
     required this.name,
     required this.imageUrl,
     required this.role,
+    this.roleNote,
   });
 
-  factory MediaRelatedItem(Map<String, dynamic> map, String? role) => MediaRelatedItem._(
-    id: map['id'],
-    name: map['name']['userPreferred'],
-    imageUrl: map['image']['large'],
-    role: role,
-  );
+  factory MediaRelatedItem(Map<String, dynamic> map, String? role, String? roleNote) {
+    final trimmedRoleNote = roleNote?.trim();
+
+    return MediaRelatedItem._(
+      id: map['id'],
+      name: map['name']['userPreferred'],
+      imageUrl: map['image']['large'],
+      role: role,
+      roleNote: (trimmedRoleNote?.isEmpty ?? true) ? null : trimmedRoleNote,
+    );
+  }
 
   final int id;
   final String name;
   final String imageUrl;
   final String? role;
+  final String? roleNote;
 
   @override
   int get tileId => id;
@@ -154,7 +161,11 @@ class MediaRelatedItem implements TileModelable {
   String get tileTitle => name;
 
   @override
-  String? get tileSubtitle => role;
+  String? get tileSubtitle => switch ((role, roleNote)) {
+    (final String role, final String roleNote) => '$role $roleNote',
+    (final String role, null) => role,
+    _ => null,
+  };
 
   @override
   String get tileImageUrl => imageUrl;
@@ -394,7 +405,7 @@ class MediaInfo {
       startDate: StringExtension.fromFuzzyDate(map['startDate']),
       endDate: StringExtension.fromFuzzyDate(map['endDate']),
       season: season,
-      averageScore: map['averageScore'] ?? 0,
+      averageScore: map['weightedScore'] ?? 0,
       meanScore: map['meanScore'] ?? 0,
       popularity: map['popularity'] ?? 0,
       favourites: map['favourites'] ?? 0,
@@ -853,7 +864,7 @@ enum EntrySort {
   };
 
   /// Deserialize from API row order.
-  static EntrySort fromRowOrder(String key) => switch (key) {
+  static EntrySort fromRowOrder(String? key) => switch (key) {
     'score' => scoreDesc,
     'updatedAt' => updatedDesc,
     'id' => addedDesc,

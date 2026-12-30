@@ -3,8 +3,8 @@ import 'package:otraku/feature/collection/collection_filter_model.dart';
 import 'package:otraku/feature/collection/collection_filter_provider.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
 import 'package:otraku/feature/collection/collection_provider.dart';
-import 'package:otraku/feature/tag/tag_model.dart';
-import 'package:otraku/feature/tag/tag_provider.dart';
+import 'package:otraku/feature/tag/model.dart';
+import 'package:otraku/feature/tag/provider.dart';
 
 final collectionEntriesProvider = Provider.autoDispose.family<List<EntryList>, CollectionTag>((
   ref,

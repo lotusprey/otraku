@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:otraku/extension/date_time_extension.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
-import 'package:otraku/feature/home/home_provider.dart';
+import 'package:otraku/feature/home/provider.dart';
 import 'package:otraku/feature/media/media_models.dart';
-import 'package:otraku/feature/viewer/repository_provider.dart';
+import 'package:otraku/feature/repository/provider.dart';
 import 'package:otraku/util/graphql.dart';
 
 final collectionProvider = AsyncNotifierProvider.autoDispose

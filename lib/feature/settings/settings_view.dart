@@ -3,14 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ionicons_plus/ionicons_plus.dart';
 import 'package:otraku/extension/scroll_controller_extension.dart';
 import 'package:otraku/extension/snack_bar_extension.dart';
-import 'package:otraku/feature/auth/login_instructions.dart';
+import 'package:otraku/feature/auth/widgets/login_instructions.dart';
 import 'package:otraku/feature/settings/settings_model.dart';
 import 'package:otraku/feature/settings/settings_provider.dart';
 import 'package:otraku/feature/settings/settings_app_view.dart';
 import 'package:otraku/feature/settings/settings_content_view.dart';
 import 'package:otraku/feature/settings/settings_notifications_view.dart';
 import 'package:otraku/feature/settings/settings_about_view.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/theming.dart';
 import 'package:otraku/widget/layout/adaptive_scaffold.dart';
@@ -61,7 +61,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> with SingleTickerPr
         settingsProvider,
         (_, s) => s.whenOrNull(
           loading: () => _settings = const AsyncValue.loading(),
-          data: (data) => _settings = AsyncValue.data(data.copy()),
+          data: (data) => setState(() => _settings = AsyncValue.data(data.copy())),
           error: (error, _) => SnackBarExtension.show(context, error.toString()),
         ),
       );
@@ -79,7 +79,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> with SingleTickerPr
         AsyncError(:final error) => Center(
           child: Padding(
             padding: Theming.paddingAll,
-            child: Text('${l10n.errorFailedLoading}: ${error.toString()}'),
+            child: Text(l10n.errorFailedLoading(error.toString())),
           ),
         ),
         AsyncLoading() => const Center(child: Loader()),
@@ -92,7 +92,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> with SingleTickerPr
         AsyncError(:final error) => Center(
           child: Padding(
             padding: Theming.paddingAll,
-            child: Text('${l10n.errorFailedLoading}: ${error.toString()}'),
+            child: Text(l10n.errorFailedLoading(error.toString())),
           ),
         ),
         AsyncLoading() => const Center(child: Loader()),

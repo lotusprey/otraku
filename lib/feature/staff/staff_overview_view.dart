@@ -66,6 +66,9 @@ class StaffOverviewSubview extends StatelessWidget {
                       '${staff.startYear} - ${staff.endYear ?? l10n.dateTimePresent}',
                     ),
                   if (staff.homeTown != null) (l10n.personInfoHomeTown, staff.homeTown!),
+                  if (staff.height != null) (l10n.personInfoHeight, staff.height!),
+                  if (staff.initialHeight != null)
+                    (l10n.personInfoHeightInitial, staff.initialHeight!),
                   if (staff.bloodType != null) (l10n.personInfoBloodType, staff.bloodType!),
                 ], highContrast: highContrast),
                 if (staff.description.isNotEmpty) ...[

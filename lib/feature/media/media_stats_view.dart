@@ -6,16 +6,17 @@ import 'package:go_router/go_router.dart';
 import 'package:ionicons_plus/ionicons_plus.dart';
 import 'package:otraku/extension/build_context_extension.dart';
 import 'package:otraku/extension/card_extension.dart';
-import 'package:otraku/feature/discover/discover_filter_model.dart';
+import 'package:otraku/feature/discover_page/filter/model.dart';
+import 'package:otraku/feature/statistics/widgets/bar_chart.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/routes.dart';
 import 'package:otraku/util/theming.dart';
 import 'package:otraku/widget/grid/sliver_grid_delegates.dart';
 import 'package:otraku/widget/layout/constrained_view.dart';
 import 'package:otraku/widget/loaders.dart';
-import 'package:otraku/feature/discover/discover_filter_provider.dart';
+import 'package:otraku/feature/discover_page/filter/provider.dart';
 import 'package:otraku/feature/media/media_models.dart';
-import 'package:otraku/feature/statistics/charts.dart';
+import 'package:otraku/feature/statistics/widgets/pie_chart.dart';
 
 class MediaStatsSubview extends StatelessWidget {
   const MediaStatsSubview({

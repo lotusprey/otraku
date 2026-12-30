@@ -1,0 +1,6 @@
+- User activities, threads and commends are grouped in their own view.
+- User follows, mutuals, followers and follow requests are groups in their own view.
+- Added support for new notification types, adult settings, inline spoilers, voice actor role notes, character/staff heights/age ranges.
+- Thread comments can be sorted.
+- Unified roles in staff views.
+- Fixed system notifications, collection list layout, global search from collections, custom list configuration.

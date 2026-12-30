@@ -159,6 +159,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comments => 'Comments';
 
   @override
+  String get commentsSortNewest => 'Newest';
+
+  @override
+  String get commentsSortOldest => 'Oldest';
+
+  @override
   String get compositionsAdd => 'Compose';
 
   @override

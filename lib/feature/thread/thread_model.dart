@@ -1,5 +1,6 @@
 import 'package:otraku/extension/date_time_extension.dart';
 import 'package:otraku/feature/comment/comment_model.dart';
+import 'package:otraku/feature/comment/filter/model.dart';
 import 'package:otraku/feature/persistence/model.dart';
 import 'package:otraku/util/markdown.dart';
 
@@ -42,13 +43,16 @@ class Thread {
 
   Thread withChangedCommentPage(Map<String, dynamic> map) => Thread._withInfo(info, map);
 
-  Thread withAppendedComment(Map<String, dynamic> map, int? parentCommentId) {
+  Thread withAddedComment(Map<String, dynamic> map, int? parentCommentId, CommentSort sort) {
     if (parentCommentId == null) {
       return Thread._(
         info: info,
         commentPage: commentPage,
         totalCommentPages: totalCommentPages,
-        comments: [...comments, Comment(map)],
+        comments: switch (sort) {
+          .createdAt => [...comments, Comment(map)],
+          .createdAtDesc => [Comment(map), ...comments],
+        },
       );
     }
 

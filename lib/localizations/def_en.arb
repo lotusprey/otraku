@@ -60,6 +60,8 @@
     "calendar": "Calendar",
     "characters": "Characters",
     "comments": "Comments",
+    "commentsSortNewest": "Newest",
+    "commentsSortOldest": "Oldest",
     "compositionsAdd": "Compose",
     "compositionsPreview": "Preview",
     "country": "Country",

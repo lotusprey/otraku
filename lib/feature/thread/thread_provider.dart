@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:otraku/extension/future_extension.dart';
+import 'package:otraku/feature/comment/filter/model.dart';
+import 'package:otraku/feature/comment/filter/provider.dart';
 import 'package:otraku/feature/thread/thread_model.dart';
 import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/feature/repository/provider.dart';
@@ -15,24 +17,27 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
   ThreadNotifier(this.arg);
 
   final int arg;
-
-  String get _sort =>
-      ref.read(persistenceProvider).options.threadComSortNew ? 'CREATED_AT_DESC' : 'CREATED_AT';
+  late CommentFilter filter;
 
   @override
   FutureOr<Thread> build() async {
+    filter = ref.watch(commentFilterProvider);
+
     final data = await ref.read(repositoryProvider).request(GqlQuery.thread, {
       'id': arg,
       'withInfo': true,
-      'sort': _sort,
+      'sort': filter.sort.value,
     });
 
     final options = ref.watch(persistenceProvider.select((s) => s.options));
-
     return Thread(data, options.imageQuality);
   }
 
   Future<void> changePage(int page) async {
+    // Rebuilding replaces the notifier's ref,
+    // so the current one is captured to detect if the thread was reloaded while the page was being fetched.
+    final ref = this.ref;
+
     final value = state.value;
     if (value == null) return;
 
@@ -43,7 +48,7 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
       final data = await ref.read(repositoryProvider).request(GqlQuery.thread, {
         'id': arg,
         'page': page,
-        'sort': _sort,
+        'sort': filter.sort.value,
       });
 
       return value.withChangedCommentPage(data);
@@ -56,17 +61,21 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
     if (next.hasError) state = AsyncValue.data(value);
   }
 
-  void appendComment(Map<String, dynamic> map, int? parentCommentId) {
+  void addComment(Map<String, dynamic> map, int? parentCommentId) {
     final value = state.value;
     if (value == null) return;
 
-    // If there's a new thread comment, it can only appear on the last page.
-    final newestFirst = ref.read(persistenceProvider).options.threadComSortNew;
-    if (parentCommentId == null && (newestFirst || value.commentPage != value.totalCommentPages)) {
-      return;
+    // If there's a new thread comment, it can only appear on the page with the newest comments.
+    if (parentCommentId == null) {
+      final isOnNewestPage = switch (filter.sort) {
+        .createdAt => value.commentPage == value.totalCommentPages,
+        .createdAtDesc => value.commentPage == 1,
+      };
+
+      if (!isOnNewestPage) return;
     }
 
-    state = AsyncValue.data(value.withAppendedComment(map, parentCommentId));
+    state = AsyncValue.data(value.withAddedComment(map, parentCommentId, filter.sort));
   }
 
   Future<Object?> toggleThreadLike() {

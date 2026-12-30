@@ -6,6 +6,7 @@ import 'package:hive/hive.dart';
 import 'package:otraku/feature/activity/activities_filter_model.dart';
 import 'package:otraku/feature/calendar/filter/model.dart';
 import 'package:otraku/feature/collection/collection_filter_model.dart';
+import 'package:otraku/feature/comment/filter/model.dart';
 import 'package:otraku/feature/discover/discover_filter_model.dart';
 import 'package:otraku/feature/persistence/model.dart';
 import 'package:otraku/util/background_worker.dart';
@@ -77,6 +78,11 @@ class PersistenceNotifier extends Notifier<Persistence> {
   void setCalendarFilter(CalendarFilter calendarFilter) {
     _box.put('calendarFilter', calendarFilter.toPersistenceMap());
     state = state.copyWith(calendarFilter: calendarFilter);
+  }
+
+  void setCommentFilter(CommentFilter commentFilter) {
+    _box.put('commentFilter', commentFilter.toPersistenceMap());
+    state = state.copyWith(commentFilter: commentFilter);
   }
 
   void setDrafts(Drafts drafts) {

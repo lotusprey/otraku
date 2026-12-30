@@ -381,6 +381,18 @@ abstract class AppLocalizations {
   /// **'Comments'**
   String get comments;
 
+  /// No description provided for @commentsSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get commentsSortNewest;
+
+  /// No description provided for @commentsSortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest'**
+  String get commentsSortOldest;
+
   /// No description provided for @compositionsAdd.
   ///
   /// In en, this message translates to:

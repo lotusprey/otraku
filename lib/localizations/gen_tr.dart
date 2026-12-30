@@ -159,6 +159,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get comments => 'Yorumlar';
 
   @override
+  String get commentsSortNewest => 'En Yeni';
+
+  @override
+  String get commentsSortOldest => 'En Eski';
+
+  @override
   String get compositionsAdd => 'Oluştur';
 
   @override

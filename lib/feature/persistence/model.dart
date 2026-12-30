@@ -4,6 +4,7 @@ import 'package:otraku/feature/activity/activities_filter_model.dart';
 import 'package:otraku/feature/calendar/filter/model.dart';
 import 'package:otraku/feature/collection/collection_filter_model.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
+import 'package:otraku/feature/comment/filter/model.dart';
 import 'package:otraku/feature/discover/discover_filter_model.dart';
 import 'package:otraku/feature/discover/discover_model.dart';
 import 'package:otraku/feature/home/home_model.dart';
@@ -23,6 +24,7 @@ class Persistence {
     required this.homeActivitiesFilter,
     required this.mediaActivitiesFilter,
     required this.calendarFilter,
+    required this.commentFilter,
     required this.drafts,
   });
 
@@ -37,6 +39,7 @@ class Persistence {
     homeActivitiesFilter: .empty(),
     mediaActivitiesFilter: .empty(),
     calendarFilter: .empty(),
+    commentFilter: .empty(),
     drafts: .empty(),
   );
 
@@ -71,6 +74,7 @@ class Persistence {
         accountGroup.account?.id,
       ),
       calendarFilter: .fromPersistenceMap(map['calendarFilter'] ?? const {}),
+      commentFilter: .fromPersistenceMap(map['commentFilter'] ?? const {}),
       drafts: .fromPersistenceMap(map['drafts'] ?? const {}),
     );
   }
@@ -85,6 +89,7 @@ class Persistence {
   final HomeActivitiesFilter homeActivitiesFilter;
   final MediaActivitiesFilter mediaActivitiesFilter;
   final CalendarFilter calendarFilter;
+  final CommentFilter commentFilter;
   final Drafts drafts;
 
   Persistence copyWith({
@@ -96,8 +101,9 @@ class Persistence {
     CollectionMediaFilter? mangaCollectionMediaFilter,
     DiscoverMediaFilter? discoverMediaFilter,
     HomeActivitiesFilter? homeActivitiesFilter,
-    CalendarFilter? calendarFilter,
     MediaActivitiesFilter? mediaActivitiesFilter,
+    CalendarFilter? calendarFilter,
+    CommentFilter? commentFilter,
     Drafts? drafts,
   }) => Persistence(
     systemColors: systemColors ?? this.systemColors,
@@ -108,8 +114,9 @@ class Persistence {
     mangaCollectionMediaFilter: mangaCollectionMediaFilter ?? this.mangaCollectionMediaFilter,
     discoverMediaFilter: discoverMediaFilter ?? this.discoverMediaFilter,
     homeActivitiesFilter: homeActivitiesFilter ?? this.homeActivitiesFilter,
-    calendarFilter: calendarFilter ?? this.calendarFilter,
     mediaActivitiesFilter: mediaActivitiesFilter ?? this.mediaActivitiesFilter,
+    calendarFilter: calendarFilter ?? this.calendarFilter,
+    commentFilter: commentFilter ?? this.commentFilter,
     drafts: drafts ?? this.drafts,
   );
 }

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ionicons_plus/ionicons_plus.dart';
 import 'package:otraku/extension/snack_bar_extension.dart';
+import 'package:otraku/feature/comment/filter/model.dart';
+import 'package:otraku/feature/comment/filter/provider.dart';
 import 'package:otraku/feature/composition/model.dart';
 import 'package:otraku/feature/composition/view.dart';
 import 'package:otraku/feature/comment/comment_tile.dart';
@@ -54,6 +56,7 @@ class _ThreadViewState extends ConsumerState<ThreadView> {
     );
 
     final thread = ref.watch(threadProvider(widget.id));
+    final commentFilter = ref.watch(commentFilterProvider);
     final options = ref.watch(persistenceProvider.select((s) => s.options));
     final viewerId = ref.watch(viewerIdProvider);
     final l10n = AppLocalizations.of(context)!;
@@ -61,7 +64,7 @@ class _ThreadViewState extends ConsumerState<ThreadView> {
     return AdaptiveScaffold(
       topBar: TopBar(
         trailing: thread.hasValue
-            ? _topBarTrailingContent(thread.value!, viewerId, l10n)
+            ? _topBarTrailingContent(thread.value!, viewerId, commentFilter, l10n)
             : const <Widget>[],
       ),
       floatingAction: HidingFloatingActionButton(
@@ -74,8 +77,7 @@ class _ThreadViewState extends ConsumerState<ThreadView> {
             context,
             CompositionView(
               tag: CommentCompositionTag(threadId: widget.id, parentCommentId: null),
-              onSaved: (map) =>
-                  ref.read(threadProvider(widget.id).notifier).appendComment(map, null),
+              onSaved: (map) => ref.read(threadProvider(widget.id).notifier).addComment(map, null),
             ),
           ),
         ),
@@ -110,7 +112,12 @@ class _ThreadViewState extends ConsumerState<ThreadView> {
     );
   }
 
-  List<Widget> _topBarTrailingContent(Thread thread, int? viewerId, AppLocalizations l10n) => [
+  List<Widget> _topBarTrailingContent(
+    Thread thread,
+    int? viewerId,
+    CommentFilter commentFilter,
+    AppLocalizations l10n,
+  ) => [
     Expanded(
       child: GestureDetector(
         behavior: .opaque,
@@ -129,6 +136,19 @@ class _ThreadViewState extends ConsumerState<ThreadView> {
             Flexible(child: Text(thread.info.userName, overflow: .ellipsis, maxLines: 1)),
           ],
         ),
+      ),
+    ),
+    IconButton(
+      tooltip: commentFilter.sort.localize(l10n),
+      icon: Icon(switch (commentFilter.sort) {
+        .createdAt => Ionicons.arrow_up_outline,
+        .createdAtDesc => Ionicons.arrow_down_outline,
+      }),
+      onPressed: () => ref.read(commentFilterProvider.notifier).state = CommentFilter(
+        sort: switch (commentFilter.sort) {
+          .createdAt => .createdAtDesc,
+          .createdAtDesc => .createdAt,
+        },
       ),
     ),
     IconButton(
@@ -392,7 +412,7 @@ class _Content extends StatelessWidget {
                   analogClock: analogClock,
                   interaction: (
                     onReplySaved: (map, commentId) =>
-                        ref.read(threadProvider(info.id).notifier).appendComment(map, commentId),
+                        ref.read(threadProvider(info.id).notifier).addComment(map, commentId),
                     toggleLike: (commentId) =>
                         ref.read(threadProvider(info.id).notifier).toggleCommentLike(commentId),
                   ),

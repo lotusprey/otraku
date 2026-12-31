@@ -4,14 +4,33 @@ import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/theming.dart';
 
 class ScoreLabel extends StatelessWidget {
-  const ScoreLabel(this.score, this.scoreFormat);
+  const ScoreLabel(this.score, this.scoreFormat, {this.showEmpty = false});
 
   final double score;
   final ScoreFormat scoreFormat;
 
+  /// Whether a placeholder should be shown when [score] is 0.
+  final bool showEmpty;
+
   @override
   Widget build(BuildContext context) {
-    if (score == 0) return const SizedBox();
+    final l10n = AppLocalizations.of(context)!;
+
+    if (score == 0) {
+      if (!showEmpty) return const SizedBox();
+
+      return Tooltip(
+        message: l10n.entryScore,
+        child: Row(
+          mainAxisSize: .min,
+          spacing: 3,
+          children: [
+            const Icon(Icons.star_rounded, size: Theming.iconSmall),
+            Text('-', style: TextTheme.of(context).labelSmall),
+          ],
+        ),
+      );
+    }
 
     Widget content;
     switch (scoreFormat) {
@@ -61,7 +80,6 @@ class ScoreLabel extends StatelessWidget {
         );
     }
 
-    final l10n = AppLocalizations.of(context)!;
     return Tooltip(message: l10n.entryScore, child: content);
   }
 }

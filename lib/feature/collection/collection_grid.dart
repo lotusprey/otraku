@@ -55,24 +55,27 @@ class CollectionGrid extends StatelessWidget {
                     child: Stack(
                       fit: .expand,
                       children: [
-                        Container(
-                          color: ColorScheme.of(context).surfaceContainerHighest,
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: ColorScheme.of(context).surfaceContainerHighest,
+                          ),
                           child: CachedImage(items[i].imageUrl),
                         ),
-                        Positioned(
-                          right: 5,
-                          bottom: 5,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: ColorScheme.of(context).surface.withAlpha(220),
-                              borderRadius: Theming.borderRadiusSmall,
-                            ),
-                            child: Padding(
-                              padding: const .symmetric(horizontal: 6, vertical: 2),
-                              child: ScoreLabel(items[i].score, scoreFormat, showEmpty: true),
+                        if (items[i].score > 0)
+                          Positioned(
+                            right: 5,
+                            bottom: 5,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: ColorScheme.of(context).surfaceContainerLow,
+                                borderRadius: Theming.borderRadiusSmall,
+                              ),
+                              child: Padding(
+                                padding: const .symmetric(horizontal: 6, vertical: 2),
+                                child: ScoreLabel(items[i].score, scoreFormat),
+                              ),
                             ),
                           ),
-                        ),
                       ],
                     ),
                   ),

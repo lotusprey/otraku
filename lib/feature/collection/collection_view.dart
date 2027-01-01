@@ -209,6 +209,7 @@ class _Content extends StatelessWidget {
               useSimpleGrid
                   ? CollectionGrid(
                       items: lists[0].entries,
+                      scoreFormat: collection.scoreFormat,
                       onProgressUpdated: onProgressUpdated,
                       highContrast: options.highContrast,
                     )
@@ -233,6 +234,7 @@ class _Content extends StatelessWidget {
                 useSimpleGrid
                     ? CollectionGrid(
                         items: l.entries,
+                        scoreFormat: collection.scoreFormat,
                         onProgressUpdated: onProgressUpdated,
                         highContrast: options.highContrast,
                       )

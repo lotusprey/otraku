@@ -4,6 +4,7 @@ import 'package:otraku/extension/build_context_extension.dart';
 import 'package:otraku/extension/card_extension.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
 import 'package:otraku/feature/edit/view.dart';
+import 'package:otraku/feature/media/media_models.dart';
 import 'package:otraku/feature/media/media_route_tile.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/theming.dart';
@@ -12,16 +13,19 @@ import 'package:otraku/widget/cached_image.dart';
 import 'package:otraku/util/debounce.dart';
 import 'package:otraku/widget/dialogs.dart';
 import 'package:otraku/widget/grid/sliver_grid_delegates.dart';
+import 'package:otraku/widget/input/score_label.dart';
 import 'package:otraku/widget/sheets.dart';
 
 class CollectionGrid extends StatelessWidget {
   const CollectionGrid({
     required this.items,
+    required this.scoreFormat,
     required this.onProgressUpdated,
     required this.highContrast,
   });
 
   final List<Entry> items;
+  final ScoreFormat scoreFormat;
   final Future<String?> Function(Entry, bool)? onProgressUpdated;
   final bool highContrast;
 
@@ -48,9 +52,31 @@ class CollectionGrid extends StatelessWidget {
                 Expanded(
                   child: ClipRRect(
                     borderRadius: const BorderRadius.vertical(top: Theming.radiusSmall),
-                    child: Container(
-                      color: ColorScheme.of(context).surfaceContainerHighest,
-                      child: CachedImage(items[i].imageUrl),
+                    child: Stack(
+                      fit: .expand,
+                      children: [
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: ColorScheme.of(context).surfaceContainerHighest,
+                          ),
+                          child: CachedImage(items[i].imageUrl),
+                        ),
+                        if (items[i].score > 0)
+                          Positioned(
+                            right: 5,
+                            bottom: 5,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: ColorScheme.of(context).surfaceContainerLow,
+                                borderRadius: Theming.borderRadiusSmall,
+                              ),
+                              child: Padding(
+                                padding: const .symmetric(horizontal: 6, vertical: 2),
+                                child: ScoreLabel(items[i].score, scoreFormat),
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ),

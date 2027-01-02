@@ -130,12 +130,18 @@ class CollectionSubview extends StatelessWidget {
                   PreviewCollection _ => content,
                   FullCollection c => Row(
                     children: [
-                      PillSelector(
-                        maxWidth: 200,
-                        selected: c.index + 1,
-                        items: buildFullCollectionSelectionItems(context, l10n, data.lists),
-                        onTap: (i) =>
-                            ref.read(collectionProvider(tag!).notifier).changeIndex(i - 1),
+                      Consumer(
+                        builder: (context, ref, _) => PillSelector(
+                          maxWidth: 200,
+                          selected: c.index + 1,
+                          items: buildFullCollectionSelectionItems(
+                            context,
+                            l10n,
+                            ref.watch(collectionFilteredListsProvider(tag!)),
+                          ),
+                          onTap: (i) =>
+                              ref.read(collectionProvider(tag!).notifier).changeIndex(i - 1),
+                        ),
                       ),
                       Expanded(child: content),
                     ],

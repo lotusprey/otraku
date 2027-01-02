@@ -6,27 +6,47 @@ import 'package:otraku/feature/collection/collection_provider.dart';
 import 'package:otraku/feature/tag/model.dart';
 import 'package:otraku/feature/tag/provider.dart';
 
+/// The collection's lists filtered by the current search and media filter.
+///
+/// Empty lists are preserved so that list indices and counts stay aligned.
+final collectionFilteredListsProvider = Provider.autoDispose.family<List<EntryList>, CollectionTag>(
+  (ref, CollectionTag tag) {
+    final filter = ref.watch(collectionFilterProvider(tag));
+    final mediaFilter = filter.mediaFilter;
+    final search = filter.search.toLowerCase();
+
+    ref
+        .watch(collectionProvider(tag).notifier)
+        .ensureSorted(mediaFilter.sort, mediaFilter.previewSort);
+
+    final lists = switch (ref.watch(collectionProvider(tag)).unwrapPrevious().value) {
+      PreviewCollection c => [c.list],
+      FullCollection c => c.lists,
+      null => const <EntryList>[],
+    };
+
+    final tags = ref.watch(tagsProvider).value;
+
+    return _filter(lists, mediaFilter, search, tags);
+  },
+);
+
 final collectionEntriesProvider = Provider.autoDispose.family<List<EntryList>, CollectionTag>((
   ref,
   CollectionTag tag,
 ) {
-  final filter = ref.watch(collectionFilterProvider(tag));
-  final mediaFilter = filter.mediaFilter;
-  final search = filter.search.toLowerCase();
+  final lists = ref.watch(collectionFilteredListsProvider(tag));
+  final collection = ref.watch(collectionProvider(tag)).unwrapPrevious().value;
 
-  ref
-      .watch(collectionProvider(tag).notifier)
-      .ensureSorted(mediaFilter.sort, mediaFilter.previewSort);
+  final nonEmptyLists = lists.where((l) => l.entries.isNotEmpty).toList();
 
-  final lists = switch (ref.watch(collectionProvider(tag)).unwrapPrevious().value) {
-    PreviewCollection c => [c.list],
-    FullCollection c => c.index < 0 ? c.lists : [c.lists[c.index]],
-    null => const <EntryList>[],
+  return switch (collection) {
+    PreviewCollection _ => nonEmptyLists,
+    FullCollection c when c.index >= 0 && c.index < lists.length =>
+      lists[c.index].entries.isEmpty ? const [] : [lists[c.index]],
+    FullCollection _ => nonEmptyLists,
+    null => const [],
   };
-
-  final tags = ref.watch(tagsProvider).value;
-
-  return _filter(lists, mediaFilter, search, tags);
 });
 
 List<EntryList> _filter(
@@ -143,9 +163,7 @@ List<EntryList> _filter(
       entries.add(entry);
     }
 
-    if (entries.isNotEmpty) {
-      filteredLists.add(l.copyWithEntries(entries));
-    }
+    filteredLists.add(l.copyWithEntries(entries));
   }
 
   return filteredLists;

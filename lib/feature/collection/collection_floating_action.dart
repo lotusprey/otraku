@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ionicons_plus/ionicons_plus.dart';
+import 'package:otraku/feature/collection/collection_entries_provider.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
 import 'package:otraku/feature/collection/collection_provider.dart';
 import 'package:otraku/feature/home/provider.dart';
@@ -31,7 +32,13 @@ class CollectionFloatingAction extends StatelessWidget {
             child: const Icon(Ionicons.enter_outline),
             onPressed: () => ref.read(homeProvider.notifier).expandCollection(tag.ofAnime),
           ),
-          FullCollection c => _fullCollectionActionButton(context, l10n, ref, c.lists, c.index),
+          FullCollection c => _fullCollectionActionButton(
+            context,
+            l10n,
+            ref,
+            c.lists.length,
+            c.index,
+          ),
         };
       },
     );
@@ -41,33 +48,37 @@ class CollectionFloatingAction extends StatelessWidget {
     BuildContext context,
     AppLocalizations l10n,
     WidgetRef ref,
-    List<EntryList> lists,
+    int listCount,
     int index,
   ) {
-    final items = buildFullCollectionSelectionItems(context, l10n, lists);
-
     return FloatingActionButton(
       tooltip: l10n.list,
       onPressed: () {
         showSheet(
           context,
           SimpleSheet(
-            initialHeight: PillSelector.expectedMinHeight(lists.length + 1),
-            builder: (context, scrollCtrl) => PillSelector(
-              scrollCtrl: scrollCtrl,
-              selected: index + 1,
-              items: items,
-              onTap: (index) {
-                ref.read(collectionProvider(tag).notifier).changeIndex(index - 1);
-                Navigator.pop(context);
-              },
+            initialHeight: PillSelector.expectedMinHeight(listCount + 1),
+            builder: (context, scrollCtrl) => Consumer(
+              builder: (context, ref, _) => PillSelector(
+                scrollCtrl: scrollCtrl,
+                selected: index + 1,
+                items: buildFullCollectionSelectionItems(
+                  context,
+                  l10n,
+                  ref.watch(collectionFilteredListsProvider(tag)),
+                ),
+                onTap: (index) {
+                  ref.read(collectionProvider(tag).notifier).changeIndex(index - 1);
+                  Navigator.pop(context);
+                },
+              ),
             ),
           ),
         );
       },
       child: SwipeSwitcher(
         index: index + 1,
-        children: List.filled(lists.length + 1, const Icon(Ionicons.menu_outline)),
+        children: List.filled(listCount + 1, const Icon(Ionicons.menu_outline)),
         onChanged: (index) => ref.read(collectionProvider(tag).notifier).changeIndex(index - 1),
       ),
     );
